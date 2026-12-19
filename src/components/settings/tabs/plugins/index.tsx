@@ -38,6 +38,7 @@ import { Logger } from "@utils/Logger";
 import { classes } from "@utils/misc";
 import { PluginTarget } from "@utils/pluginTargets";
 import { promptToRestart } from "@utils/promptToRestart";
+import { getBlockReason } from "@utils/r9Remote";
 import { useAwaiter, useCleanupEffect, useIntersection } from "@utils/react";
 import { PluginTag, PluginTags } from "@utils/types";
 import { Alerts, lodash, Parser, React, SearchableSelect, Select, showToast, TextInput, Tooltip, useCallback, useMemo, useRef, useState } from "@webpack/common";
@@ -303,6 +304,24 @@ export default function PluginSettings() {
             if (!pluginFilter(p, newPluginsSet)) continue;
 
             const isRequired = p.required || p.isDependency || depMap[p.name]?.some(d => settings.plugins[d].enabled);
+
+            const blockReason = !p.required ? getBlockReason(p.name) : undefined;
+            if (blockReason) {
+                plugins.push(
+                    <Tooltip text={`Blocked by R9inycord 2: ${blockReason}`} key={p.name}>
+                        {({ onMouseLeave, onMouseEnter }) => (
+                            <PluginCard
+                                onMouseLeave={onMouseLeave}
+                                onMouseEnter={onMouseEnter}
+                                onRestartNeeded={handleRestartNeeded}
+                                disabled={true}
+                                plugin={p}
+                            />
+                        )}
+                    </Tooltip>
+                );
+                continue;
+            }
 
             if (isRequired) {
                 const tooltipText = p.required || !depMap[p.name]

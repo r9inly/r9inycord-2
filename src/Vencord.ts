@@ -43,6 +43,7 @@ import { initPluginManager, PMLogger, startAllPlugins } from "./api/PluginManage
 import { PlainSettings, Settings, SettingsStore } from "./api/Settings";
 import { areLocalSettingsDirty, getCloudSettings, getCloudSyncDirection, markLocalSettingsDirty, putCloudSettings, shouldCloudSync } from "./api/SettingsSync/cloudSync";
 import { relaunch } from "./utils/native";
+import { startSafetyChecks } from "./utils/r9Safety";
 import { checkForUpdates, update, UpdateLogger } from "./utils/updater";
 import { closeUpdatePopup, showUpdatePopup } from "./utils/updatePopup";
 import { onceReady } from "./webpack";
@@ -190,6 +191,8 @@ async function runUpdateCheck() {
 async function init() {
     await onceReady;
     startAllPlugins(StartAt.WebpackReady);
+
+    if (!IS_REPORTER) startSafetyChecks();
 
     syncSettings();
 

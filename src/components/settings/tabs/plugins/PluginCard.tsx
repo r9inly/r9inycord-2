@@ -11,6 +11,7 @@ import { CogWheel, InfoIcon } from "@components/Icons";
 import { AddonCard } from "@components/settings/AddonCard";
 import { classNameFactory } from "@utils/css";
 import { Logger } from "@utils/Logger";
+import { getBlockReason } from "@utils/r9Remote";
 import { Plugin } from "@utils/types";
 import { React, showToast } from "@webpack/common";
 
@@ -41,6 +42,12 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
 
     function toggleEnabled() {
         const wasEnabled = isEnabled();
+
+        const blockReason = !wasEnabled && !plugin.required ? getBlockReason(plugin.name) : undefined;
+        if (blockReason) {
+            showToast({ text: `${plugin.name} is blocked: ${blockReason}`, variant: "critical", position: "bottom" });
+            return;
+        }
 
         // If we're enabling a plugin, make sure all deps are enabled recursively.
         if (!wasEnabled) {

@@ -23,6 +23,7 @@ import { openContributorModal } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { Logger } from "@utils/Logger";
+import { BADGE_TYPES, badgeIcon, getR9BadgeKeys, loadR9Badges } from "@utils/r9Remote";
 import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, showToast, UserStore } from "@webpack/common";
 
@@ -56,6 +57,24 @@ const UserPluginContributorBadge: ProfileBadge = {
     },
 };
 
+const R9Badges: ProfileBadge = {
+    id: "r9inycord_badges",
+    position: BadgePosition.START,
+    getBadges: ({ userId }) => getR9BadgeKeys(userId).map(key => ({
+        id: `r9inycord_${key}`,
+        iconSrc: badgeIcon(key),
+        description: BADGE_TYPES[key].name,
+        name: BADGE_TYPES[key].name,
+        detail: BADGE_TYPES[key].detail,
+        infoLabel: "R9inycord 2",
+        rarity: key === "owner" ? BadgeRarity.MYTHIC : BadgeRarity.EPIC,
+        props: { style: { borderRadius: "50%", transform: "scale(0.9)" } },
+        onContextMenu(event, badge) {
+            ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
+        },
+    })),
+};
+
 interface DonorBadge {
     tooltip?: string;
     badge: string;
@@ -74,6 +93,8 @@ let directoryState = {} as {
 async function loadAllBadges(noCache = false) {
     const vencordBadges = {};
     const equicordBadges = {};
+
+    await loadR9Badges();
 
     DonorBadges = vencordBadges;
     EquicordDonorBadges = equicordBadges;
@@ -207,7 +228,7 @@ export default definePlugin({
         }
     },
 
-    userProfileBadges: [UserPluginContributorBadge],
+    userProfileBadges: [R9Badges, UserPluginContributorBadge],
 
     async start() {
         await loadAllBadges();
@@ -327,6 +348,8 @@ export default definePlugin({
     },
 
     getEquicordDonorBadges(userId: string) {
+        if (getR9BadgeKeys(userId).includes("supporter"))
+            return [{ id: "r9inycord_supporter", iconSrc: badgeIcon("supporter"), description: BADGE_TYPES.supporter.name }];
         return EquicordDonorBadges[userId]?.map((badge, idx) => ({
             id: `equicord_donor_badge_${idx}`,
             iconSrc: badge.badge,
