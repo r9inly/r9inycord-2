@@ -14,12 +14,12 @@ export function StockPluginsCard({ totalStockPlugins, enabledStockPlugins }) {
         <div className="vc-plugin-stats vc-stockplugins-stats-card">
             <div className="vc-plugin-stats-card-container">
                 <div className="vc-plugin-stats-card-section">
-                    <Text size="md" weight="semibold">Enabled Plugins</Text>
+                    <Text size="md" weight="semibold">Plugins On</Text>
                     <Text size="xl" weight="bold">{enabledStockPlugins}</Text>
                 </div>
                 <div className="vc-plugin-stats-card-divider"></div>
                 <div className="vc-plugin-stats-card-section">
-                    <Text size="md" weight="semibold">Total Plugins</Text>
+                    <Text size="md" weight="semibold">Plugins Available</Text>
                     <Text size="xl" weight="bold">{totalStockPlugins}</Text>
                 </div>
             </div>
@@ -33,7 +33,7 @@ export function UserPluginsCard({ totalUserPlugins, enabledUserPlugins }) {
             <div className="vc-plugin-stats vc-stockplugins-stats-card">
                 <div className="vc-plugin-stats-card-container ">
                     <div className="vc-plugin-stats-card-section">
-                        <Text size="md" weight="semibold">Total Userplugins</Text>
+                        <Text size="md" weight="semibold">Plugins You Added</Text>
                         <Tooltip
                             text={
                                 <img
@@ -59,12 +59,12 @@ export function UserPluginsCard({ totalUserPlugins, enabledUserPlugins }) {
             <div className="vc-plugin-stats vc-stockplugins-stats-card">
                 <div className="vc-plugin-stats-card-container">
                     <div className="vc-plugin-stats-card-section">
-                        <Text size="md" weight="semibold">Enabled Userplugins</Text>
+                        <Text size="md" weight="semibold">Your Plugins On</Text>
                         <Text size="xl" weight="bold">{enabledUserPlugins}</Text>
                     </div>
                     <div className="vc-plugin-stats-card-divider"></div>
                     <div className="vc-plugin-stats-card-section">
-                        <Text size="md" weight="semibold">Total Userplugins</Text>
+                        <Text size="md" weight="semibold">Plugins You Added</Text>
                         <Text size="xl" weight="bold">{totalUserPlugins}</Text>
                     </div>
                 </div>

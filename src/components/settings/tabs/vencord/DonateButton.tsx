@@ -5,7 +5,7 @@
  */
 
 import { Flex } from "@components/Flex";
-import { DonateButton, InviteButton } from "@components/settings/DonateButton";
+import { DonateButton, InviteButton, WebsiteButton } from "@components/settings/DonateButton";
 import BadgeAPI from "@plugins/_api/badges";
 import { DONOR_ROLE_ID, VC_GUILD_ID } from "@utils/constants";
 import { R9_INVITE_CODE } from "@utils/r9";
@@ -18,7 +18,7 @@ export const isDonor = (userId: string) => !!(
 
 export function DonateButtonComponent({ donated = false }) {
     return (
-        <Flex>
+        <Flex style={{ flexWrap: "wrap", gap: "0.5em" }}>
             <DonateButton
                 equicord={true}
                 className={!donated ? "vc-donate-support-button" : ""}
@@ -26,6 +26,9 @@ export function DonateButtonComponent({ donated = false }) {
             {R9_INVITE_CODE && <InviteButton
                 className={!donated ? "vc-invite-support-button" : ""}
                 style={{ marginTop: "1em" }} />}
+            <WebsiteButton
+                className={!donated ? "vc-invite-support-button" : ""}
+                style={{ marginTop: "1em" }} />
         </Flex>
     );
 }

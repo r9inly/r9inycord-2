@@ -204,8 +204,8 @@ export default definePlugin({
             }),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "equicord_updater",
-                title: "Updater",
-                panelTitle: "R9inycord 2 Updater",
+                title: "Updates",
+                panelTitle: "R9inycord 2 Updates",
                 Component: UpdaterTab,
                 Icon: UpdaterIcon
             }),

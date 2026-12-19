@@ -31,19 +31,19 @@ function BackupAndRestoreTab() {
         <SettingsTab>
             <Heading className={Margins.top16}>Backup & Restore</Heading>
             <Paragraph className={Margins.bottom20}>
-                Import and export your R9inycord 2 settings as a JSON file. This allows you to easily transfer your settings to another device, or recover them after reinstalling R9inycord 2 or Discord.
+                Save all your R9inycord 2 settings to a file, then load them on another computer or after reinstalling Discord.
             </Paragraph>
 
             <Notice.Warning className={Margins.bottom20}>
-                Importing a settings file will overwrite your current settings. Make sure to export a backup first if you want to keep your current configuration.
+                <strong>Loading a backup replaces all your current settings.</strong> Save a backup of what you have now first if you might want it back.
             </Notice.Warning>
 
-            <Heading>What's included in a backup</Heading>
+            <Heading>What a backup saves</Heading>
             <Paragraph className={Margins.bottom20}>
-                • Custom QuickCSS<br />
-                • Theme Links<br />
-                • Plugin Settings<br />
-                • DataStore Data
+                • Your custom CSS<br />
+                • Your online theme links<br />
+                • Which plugins are on, and their settings<br />
+                • Data plugins have saved
             </Paragraph>
 
             <Divider className={Margins.bottom20} />

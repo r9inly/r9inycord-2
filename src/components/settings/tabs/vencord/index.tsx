@@ -55,8 +55,8 @@ function Switches() {
     const Switches = [
         {
             key: "useQuickCss",
-            title: "Enable Custom CSS",
-            description: "Apply your configured QuickCSS"
+            title: "Use My Custom CSS",
+            description: "Turns on the CSS you wrote in Quick CSS, so your own style changes show up in Discord."
         },
         {
             value: disableAnalytics,
@@ -65,67 +65,67 @@ function Switches() {
             },
             reactKey: "NoTrack::disableAnalytics",
             key: null!,
-            title: "Block Discord Analytics",
+            title: "Stop Discord Tracking",
             description: NoTrack.settings.def.disableAnalytics.description,
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
         },
         IS_DISCORD_DESKTOP && {
             key: "disableBackgroundOptimization",
-            title: "Disable Background Optimization",
-            description: "Keeps the app window updating even when it is not fully focused. Solves Discord unloading / disconnecting",
+            title: "Keep Discord Running in the Background",
+            description: "Stops Discord from pausing when its window isn't focused. Turn this on if Discord disconnects or reloads when you switch to another app. Uses a little more battery.",
             restartRequired: true
         },
         (!IS_WEB && !IS_DISCORD_DESKTOP || !IS_WINDOWS) && {
             key: "mainWindowFrameless",
-            title: "Disable the Main Window Frame",
-            description: "Remove the native window frame for a cleaner look. You can still move the window by dragging the title bar area.",
+            title: "Hide the Main Window's Frame",
+            description: "Removes the border and title bar your computer adds around Discord, for a cleaner look. You can still move the window by dragging the top of it.",
             restartRequired: true,
         },
         !IS_WEB && (!IS_DISCORD_DESKTOP || !IS_WINDOWS
             ? {
                 key: "frameless",
-                title: "Disable All Window Frames",
-                description: "Remove the native window frame for a cleaner look. You can still move the window by dragging the title bar area.",
+                title: "Hide All Window Frames",
+                description: "Removes the border and title bar your computer adds around every Discord window, including pop-outs. You can still move windows by dragging the top of them.",
                 restartRequired: true,
             }
             : {
                 key: "nativeTitleBar",
-                title: "Use Windows' native title bar instead of Discord's custom one",
-                description: "Replace Discord's custom title bar with the standard Windows title bar. This may improve compatibility with some window management tools.",
+                title: "Use the Normal Windows Title Bar",
+                description: "Swaps Discord's own title bar for the regular Windows one, with the usual minimize, maximize and close buttons. Helps if a window snapping or management app doesn't work with Discord.",
                 restartRequired: true,
             }
         ),
         IS_DISCORD_DESKTOP && {
             key: "noRoundCorners",
-            title: "Disable Rounded Window Corners",
-            description: "Makes the corners of the Discord window squared instead of rounded.",
+            title: "Square Window Corners",
+            description: "Makes the corners of the Discord window square instead of rounded.",
             restartRequired: true
         },
         !IS_WEB && {
             key: "transparent",
-            title: "Enable Window Transparency",
-            description: "Make the Discord window transparent. A theme that supports transparency is required or this will do nothing.",
+            title: "See-Through Window",
+            description: "Lets you see behind the Discord window. Only works with a theme made for transparency, otherwise nothing changes.",
             restartRequired: true,
             warning: IS_WINDOWS
-                ? "This will stop the window from being resizable and prevents you from snapping the window to screen edges."
-                : "This will stop the window from being resizable.",
+                ? "While this is on, you can't resize the Discord window or snap it to the edges of your screen."
+                : "While this is on, you can't resize the Discord window.",
         },
         IS_DISCORD_DESKTOP && {
             key: "disableMinSize",
-            title: "Disable Minimum Window Size",
-            description: "Allows you to resize the window to any size, even smaller than Discord's minimum size",
+            title: "Let the Window Get Smaller",
+            description: "Lets you shrink the Discord window to any size, even smaller than Discord normally allows.",
             restartRequired: true
         },
         !IS_WEB && IS_WINDOWS && {
             key: "winCtrlQ",
-            title: "Register Ctrl+Q as shortcut to close Discord",
-            description: "Add Ctrl+Q as a keyboard shortcut to close Discord. This provides an alternative to Alt+F4 for quickly closing the application.",
+            title: "Close Discord with Ctrl+Q",
+            description: "Adds Ctrl+Q as a shortcut to fully close Discord, like Alt+F4.",
             restartRequired: true,
         },
         !IS_WEB && {
             key: "enableReactDevtools",
-            title: "Enable React Developer Tools",
-            description: "Mainly useful for plugin developers. Ignore this if you don't know what it is",
+            title: "Developer Tools for Plugin Makers",
+            description: "Adds React Developer Tools for people who make plugins. If you don't make plugins, leave this off.",
             restartRequired: true
         },
     ] satisfies Array<false | {
@@ -204,7 +204,7 @@ function EquicordSettings() {
             ) : (
                 <SpecialCard
                     title="Support R9inycord 2"
-                    description="Enjoying R9inycord 2? Check it out on GitHub and give it a star!"
+                    description="Enjoying R9inycord 2? Give it a star on GitHub, get help in the support server, or check the website for news and downloads."
                     cardImage={donateImage}
                     backgroundImage={DONOR_BACKGROUND_IMAGE}
                     backgroundColor="#886bbf"
@@ -234,26 +234,26 @@ function EquicordSettings() {
                 </SpecialCard>
             )}
 
-            <Heading className={Margins.top16}>Quick Actions</Heading>
+            <Heading className={Margins.top16}>Shortcuts</Heading>
             <Paragraph className={Margins.bottom16}>
-                Common actions you might want to perform. These shortcuts give you quick access to frequently used features without navigating through menus.
+                One click to the things you use most.
             </Paragraph>
 
             <QuickActionCard>
                 <QuickAction
                     Icon={LogIcon}
-                    text="Notification Log"
+                    text="Past Notifications"
                     action={openNotificationLogModal}
                 />
                 <QuickAction
                     Icon={PaintbrushIcon}
-                    text="Edit QuickCSS"
+                    text="Edit Custom CSS"
                     action={() => VencordNative.quickCss.openEditor()}
                 />
                 {!IS_WEB && (
                     <QuickAction
                         Icon={RestartIcon}
-                        text="Relaunch Discord"
+                        text="Restart Discord"
                         action={relaunch}
                     />
                 )}
@@ -266,7 +266,7 @@ function EquicordSettings() {
                 )}
                 <QuickAction
                     Icon={GithubIcon}
-                    text="View Source Code"
+                    text="R9inycord 2 on GitHub"
                     action={() =>
                         VencordNative.native.openExternal(
                             "https://github.com/" + gitRemote,
@@ -282,18 +282,18 @@ function EquicordSettings() {
 
             <Divider className={Margins.top20} />
 
-            <Heading className={Margins.top20}>Client Settings</Heading>
+            <Heading className={Margins.top20}>Discord Window & App</Heading>
             <Paragraph className={Margins.bottom16}>
-                Configure how R9inycord 2 behaves and integrates with Discord. These settings affect the Discord client's appearance and behavior.
+                Change how the Discord app looks and behaves. Settings marked with a restart prompt apply after Discord restarts.
             </Paragraph>
             <Notice.Info className={Margins.bottom20} style={{ width: "100%" }}>
-                You can customize where this settings section appears in Discord's settings menu by configuring the{" "}
+                Want these R9inycord 2 pages somewhere else in Discord's settings menu? Move them with the{" "}
                 <a
                     role="button"
                     onClick={() => openPluginModal(SettingsPlugin)}
                     style={{ cursor: "pointer", color: "var(--text-link)" }}
                 >
-                    Settings Plugin
+                    Settings plugin
                 </a>.
             </Notice.Info>
 

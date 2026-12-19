@@ -20,8 +20,7 @@ import { Button, ButtonProps } from "@components/Button";
 import { Heart } from "@components/Heart";
 import { GithubIcon, OpenExternalIcon } from "@components/Icons";
 import { openInviteModal } from "@utils/discord";
-import { R9_DONATE_URL, R9_INVITE_CODE, R9_REPO_URL } from "@utils/r9";
-import { showToast } from "@webpack/common";
+import { R9_DONATE_URL, R9_INVITE_CODE, R9_REPO_URL, R9_WEBSITE_URL } from "@utils/r9";
 
 export function DonateButton({
     equicord = false,
@@ -60,12 +59,32 @@ export function InviteButton({
                 e.preventDefault();
                 if (!R9_INVITE_CODE) return VencordNative.native.openExternal(R9_REPO_URL);
                 openInviteModal(R9_INVITE_CODE).catch(() =>
-                    showToast({ text: "Invalid or expired invite" }),
+                    VencordNative.native.openExternal("https://discord.gg/" + R9_INVITE_CODE),
                 );
             }}
             className={className || "vc-donate-button"}
         >
-            Invite
+            Support Server
+            <OpenExternalIcon className="vc-invite-link" />
+        </Button>
+    );
+}
+
+export function WebsiteButton({
+    className,
+    variant = "none",
+    ...props
+}: Partial<ButtonProps>) {
+    return (
+        <Button
+            size="medium"
+            type="button"
+            variant={variant}
+            {...props}
+            onClick={() => VencordNative.native.openExternal(R9_WEBSITE_URL)}
+            className={className || "vc-donate-button"}
+        >
+            Website
             <OpenExternalIcon className="vc-invite-link" />
         </Button>
     );

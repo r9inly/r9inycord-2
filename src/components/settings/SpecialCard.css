@@ -15,15 +15,23 @@
 .vc-invite-support-button,
 .vc-donate-support-button {
     overflow: visible !important;
-    color: black;
-    background-color: color-mix(in srgb, #575757 50%, rgb(255 255 255));
+    color: #3b2a66;
+    font-weight: 600;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+    transition: background-color 0.12s ease, transform 0.12s ease;
 }
 
 .vc-invite-support-button:hover,
 .vc-donate-support-button:hover {
     overflow: visible !important;
-    color: black;
-    background-color: color-mix(in srgb, #575757 50%, rgb(201 201 201));
+    color: #2a1d4d;
+    background-color: #efe9fb;
+}
+
+.vc-invite-support-button:active,
+.vc-donate-support-button:active {
+    transform: translateY(1px);
 }
 
 .vc-translate-button {

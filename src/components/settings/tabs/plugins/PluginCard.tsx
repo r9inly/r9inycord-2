@@ -49,7 +49,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
             if (failures.length) {
                 logger.error(`Failed to start dependencies for ${plugin.name}: ${failures.join(", ")}`);
                 showNotice({
-                    message: "Failed to start dependencies: " + failures.join(", "),
+                    message: `Couldn't turn on ${plugin.name}. It needs ${failures.join(", ")}, which failed to start.`,
                     color: NoticeColors.DANGER
                 });
 
@@ -82,7 +82,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         if (!result) {
             settings.enabled = false;
 
-            const msg = `Error while ${wasEnabled ? "stopping" : "starting"} plugin ${plugin.name}`;
+            const msg = `Couldn't turn ${wasEnabled ? "off" : "on"} ${plugin.name}. Try restarting Discord.`;
             showToast({ text: msg, variant: "critical", position: "bottom" });
 
             return;

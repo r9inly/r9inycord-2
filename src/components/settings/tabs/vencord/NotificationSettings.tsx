@@ -21,15 +21,14 @@ export function NotificationSection() {
         <section className={Margins.top16}>
             <Heading className={Margins.bottom8}>Notifications</Heading>
             <Paragraph className={Margins.bottom8}>
-                Settings for Notifications sent by R9inycord 2.
-                This does NOT include Discord notifications (messages, etc)
+                Pop-ups that R9inycord 2 plugins send you. Your normal Discord notifications for messages and pings aren't changed here.
             </Paragraph>
             <Flex>
                 <Button onClick={openNotificationSettingsModal}>
                     Notification Settings
                 </Button>
                 <Button onClick={openNotificationLogModal}>
-                    View Notification Log
+                    Past Notifications
                 </Button>
             </Flex>
         </section>
@@ -56,23 +55,23 @@ function NotificationSettings() {
             <Heading className={Margins.bottom8}>Notification Style</Heading>
             {settings.useNative !== "never" && Notification?.permission === "denied" && (
                 <ErrorCard style={{ padding: "1em" }} className={Margins.bottom8}>
-                    <Heading className={Margins.bottom8}>Desktop Notification Permission denied</Heading>
-                    <Paragraph>You have denied Notification Permissions. Thus, Desktop notifications will not work!</Paragraph>
+                    <Heading className={Margins.bottom8}>Desktop notifications are blocked</Heading>
+                    <Paragraph>Your computer isn't letting Discord show desktop notifications, so they won't appear. Allow notifications for Discord in your system settings, or pick "Always use R9inycord 2 pop-ups" below.</Paragraph>
                 </ErrorCard>
             )}
             <Paragraph className={Margins.bottom8}>
-                Some plugins may show you notifications. These come in two styles:
+                Some plugins send you notifications. They can show up in two ways:
                 <ul>
-                    <li><strong>R9inycord 2 Notifications</strong>: These are in-app notifications</li>
-                    <li><strong>Desktop Notifications</strong>: Native Desktop notifications (like when you get a ping)</li>
+                    <li><strong>R9inycord 2 pop-ups</strong>: shown inside Discord</li>
+                    <li><strong>Desktop notifications</strong>: shown by your computer, like when you get a ping</li>
                 </ul>
             </Paragraph>
             <Select
                 placeholder="Notification Style"
                 options={[
-                    { label: "Only use Desktop notifications when Discord is not focused", value: "not-focused", default: true },
-                    { label: "Always use Desktop notifications", value: "always" },
-                    { label: "Always use R9inycord 2 notifications", value: "never" },
+                    { label: "Desktop notifications only when Discord isn't open in front", value: "not-focused", default: true },
+                    { label: "Always use desktop notifications", value: "always" },
+                    { label: "Always use R9inycord 2 pop-ups", value: "never" },
                 ] satisfies Array<{ value: typeof settings["useNative"]; } & Record<string, any>>}
                 closeOnSelect={true}
                 select={v => settings.useNative = v}
@@ -80,7 +79,7 @@ function NotificationSettings() {
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Position</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Where Pop-ups Appear</Heading>
             <Select
                 isDisabled={settings.useNative === "always"}
                 placeholder="Notification Position"
@@ -93,15 +92,15 @@ function NotificationSettings() {
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Missed Notification Count</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Missed Notifications</Heading>
             <FormSwitch
-                title="When refocusing discord a notification will popup with how you missed"
+                title="When you come back to Discord, show how many notifications you missed"
                 value={settings.missed}
                 onChange={(v: boolean) => settings.missed = v}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Timeout</Heading>
-            <Paragraph className={Margins.bottom16}>Set to 0s to never automatically time out</Paragraph>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>How Long Pop-ups Stay</Heading>
+            <Paragraph className={Margins.bottom16}>Set to 0s to keep pop-ups until you close them.</Paragraph>
             <Slider
                 disabled={settings.useNative === "always"}
                 markers={[0, 1000, 2500, 5000, 10_000, 20_000]}
@@ -114,10 +113,10 @@ function NotificationSettings() {
                 stickToMarkers={false}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Log Limit</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Past Notifications to Keep</Heading>
             <Paragraph className={Margins.bottom16}>
-                The amount of notifications to save in the log until old ones are removed.
-                Set to <code>0</code> to disable Notification log and <code>∞</code> to never automatically remove old Notifications
+                How many notifications to keep in Past Notifications before the oldest are removed.
+                Set to <code>0</code> to keep none, or <code>∞</code> to keep them all.
             </Paragraph>
             <Slider
                 markers={[0, 25, 50, 75, 100, 200]}

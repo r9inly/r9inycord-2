@@ -27,6 +27,7 @@ import { Divider } from "@components/Divider";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
+import { Notice } from "@components/Notice";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab } from "@components/settings";
 import { debounce } from "@shared/debounce";
@@ -65,19 +66,19 @@ function ReloadRequiredCard({ required, enabledPlugins, openWarningModal, resetC
         <Card className={classes(cl("info-card"), required && "vc-warning-card")}>
             {required ? (
                 <>
-                    <Heading tag="h4">Restart required!</Heading>
+                    <Heading tag="h4">Restart to finish</Heading>
                     <Paragraph className={cl("dep-text")}>
-                        Restart now to apply new plugins and their settings
+                        Some plugins you turned on or off only change after Discord restarts.
                     </Paragraph>
                     <Button variant="primary" className={cl("restart-button")} onClick={() => location.reload()}>
-                        Restart
+                        Restart Discord
                     </Button>
                 </>
             ) : (
                 <>
-                    <Heading tag="h4">Plugin Management</Heading>
-                    <Paragraph>Press the cog wheel or info icon to get more info on a plugin</Paragraph>
-                    <Paragraph>Plugins with a cog wheel have settings you can modify!</Paragraph>
+                    <Heading tag="h4">Your Plugins</Heading>
+                    <Paragraph>Use the switch to turn a plugin on or off. Click the info icon to see what a plugin does.</Paragraph>
+                    <Paragraph>Plugins with a cog wheel have their own settings you can change.</Paragraph>
                 </>
             )}
             {enabledPlugins.length > 0 && !required && (
@@ -89,10 +90,37 @@ function ReloadRequiredCard({ required, enabledPlugins, openWarningModal, resetC
                         return openWarningModal(null, undefined, false, enabledPlugins.length, resetCheckAndDo);
                     }}
                 >
-                    Disable All Plugins
+                    Turn Off All Plugins
                 </Button>
             )}
         </Card>
+    );
+}
+
+// How many plugins can be on before Discord tends to slow down. Every plugin
+// adds work at startup and while you use Discord.
+export const PLUGIN_COUNT_GOOD = 50;
+export const PLUGIN_COUNT_HEAVY = 80;
+
+function PluginLoadNotice({ count }: { count: number; }) {
+    if (count <= PLUGIN_COUNT_GOOD) {
+        return (
+            <Notice.Positive className={Margins.top16} style={{ width: "100%" }}>
+                <strong>{count} of {PLUGIN_COUNT_GOOD} recommended plugins on.</strong> Discord should run smoothly. Keeping it at {PLUGIN_COUNT_GOOD} or fewer helps avoid lag.
+            </Notice.Positive>
+        );
+    }
+    if (count <= PLUGIN_COUNT_HEAVY) {
+        return (
+            <Notice.Warning className={Margins.top16} style={{ width: "100%" }}>
+                <strong>{count} plugins on, more than the {PLUGIN_COUNT_GOOD} we recommend.</strong> Discord may start slower or feel a bit laggy. Turn off plugins you don't use, using the "Turned On" filter below to find them.
+            </Notice.Warning>
+        );
+    }
+    return (
+        <Notice.Danger className={Margins.top16} style={{ width: "100%" }}>
+            <strong>{count} plugins on, that's a lot.</strong> Past {PLUGIN_COUNT_HEAVY}, Discord can lag, load slowly or freeze. We recommend {PLUGIN_COUNT_GOOD} or fewer. Use the "Turned On" filter below and turn off the ones you don't need.
+        </Notice.Danger>
     );
 }
 
@@ -128,16 +156,16 @@ function ExcludedPluginsList({ search }: { search: string; }) {
         <Paragraph className={Margins.top16}>
             {matchingExcludedPlugins.length
                 ? <>
-                    <Paragraph>Are you looking for:</Paragraph>
+                    <Paragraph>Did you mean:</Paragraph>
                     <ul>
                         {matchingExcludedPlugins.map(([name, reason]) => (
                             <li key={name}>
-                                <b>{name}</b>: Only available on the {ExcludedReasons[reason]}
+                                <b>{name}</b>: only works on the {ExcludedReasons[reason]}
                             </li>
                         ))}
                     </ul>
                 </>
-                : "No plugins meet the search criteria."
+                : "No plugins match your search."
             }
         </Paragraph>
     );
@@ -278,7 +306,7 @@ export default function PluginSettings() {
 
             if (isRequired) {
                 const tooltipText = p.required || !depMap[p.name]
-                    ? "This plugin is required for R9inycord 2 to function."
+                    ? "R9inycord 2 needs this plugin to work, so it stays on."
                     : <PluginDependencyList deps={depMap[p.name]?.filter(d => settings.plugins[d].enabled)} />;
 
                 requiredPlugins.push(
@@ -394,18 +422,20 @@ export default function PluginSettings() {
                 />
             </div>
 
+            <PluginLoadNotice count={enabledPlugins.length} />
+
             <div className={cl("ui-elements")}>
                 <UIElementsButton />
             </div>
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Filters
+                Find Plugins
             </Heading>
 
             <ErrorBoundary noop>
                 <TextInput
                     style={{ height: 40 }}
-                    placeholder="Search for a plugin..."
+                    placeholder="Search plugins by name or what they do..."
                     value={searchValue.value}
                     onChange={onSearch}
                     autoFocus
@@ -416,26 +446,26 @@ export default function PluginSettings() {
                 <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
                     <Select
                         options={[
-                            { label: "Show All", value: SearchStatus.ALL, default: true },
-                            { label: "Show Favorites", value: SearchStatus.FAVORITES },
-                            { label: "Show Enabled", value: SearchStatus.ENABLED },
-                            { label: "Show Disabled", value: SearchStatus.DISABLED },
-                            { label: "Show New", value: SearchStatus.NEW },
-                            hasUserPlugins && { label: "Show UserPlugins", value: SearchStatus.USER_PLUGINS },
-                            { label: "Show API Plugins", value: SearchStatus.API_PLUGINS },
+                            { label: "All Plugins", value: SearchStatus.ALL, default: true },
+                            { label: "Favorites", value: SearchStatus.FAVORITES },
+                            { label: "Turned On", value: SearchStatus.ENABLED },
+                            { label: "Turned Off", value: SearchStatus.DISABLED },
+                            { label: "New Plugins", value: SearchStatus.NEW },
+                            hasUserPlugins && { label: "Plugins You Added", value: SearchStatus.USER_PLUGINS },
+                            { label: "Background Helpers (API)", value: SearchStatus.API_PLUGINS },
                         ].filter(isTruthy)}
                         serialize={String}
                         select={status => setSearchValue(prev => ({ ...prev, status }))}
                         isSelected={v => v === searchValue.status}
                         closeOnSelect={true}
-                        placeholder="Filter by Type"
+                        placeholder="Show"
                     />
                     <SearchableSelect
                         options={PluginTags.map(tag => ({ label: tag, value: tag }))}
                         value={searchValue.tags}
                         onChange={tags => setSearchValue(prev => ({ ...prev, tags }))}
                         closeOnSelect={false}
-                        placeholder="Filter by Tags"
+                        placeholder="Filter by category"
                         multi
                     />
                 </div>
@@ -449,7 +479,7 @@ export default function PluginSettings() {
                         <div className={cl("grid")}>
                             {visiblePlugins.length
                                 ? visiblePlugins
-                                : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                                : <Paragraph>No plugins match your search.</Paragraph>
                             }
                         </div>
                         {visibleCount < plugins.length && (
@@ -463,13 +493,16 @@ export default function PluginSettings() {
             <Divider className={Margins.top20} />
 
             <Heading tag="h4" className={classes(Margins.top20, Margins.bottom8)}>
-                Required Plugins
+                Always On
             </Heading>
+            <Paragraph className={Margins.bottom8}>
+                R9inycord 2 or another plugin you use needs these, so they can't be turned off. Hover one to see why.
+            </Paragraph>
 
             <div className={cl("grid")}>
                 {requiredPlugins.length
                     ? requiredPlugins
-                    : <Paragraph>No plugins meet the search criteria.</Paragraph>
+                    : <Paragraph>No plugins match your search.</Paragraph>
                 }
             </div>
         </SettingsTab >
@@ -479,7 +512,7 @@ export default function PluginSettings() {
 export function PluginDependencyList({ deps }: { deps: string[]; }) {
     return (
         <>
-            <Paragraph>This plugin is required by:</Paragraph>
+            <Paragraph>Kept on because these plugins need it:</Paragraph>
             {deps.map((dep: string) => <Paragraph key={dep} className={cl("dep-text")}>{dep}</Paragraph>)}
         </>
     );

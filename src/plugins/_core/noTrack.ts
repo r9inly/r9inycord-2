@@ -26,7 +26,7 @@ import { Flux, FluxDispatcher } from "@webpack/common";
 const settings = definePluginSettings({
     disableAnalytics: {
         type: OptionType.BOOLEAN,
-        description: "Block Discord's tracking analytics",
+        description: "Stops Discord from collecting data about what you click and do in the app.",
         default: true,
         restartNeeded: true
     },

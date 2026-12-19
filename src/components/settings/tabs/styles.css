@@ -28,9 +28,14 @@
 
 .vc-warning-card {
     padding: 1em;
-    background: var(--background-feedback-warning);
-    border: 1px solid var(--text-status-idle);
-    color: var(--text-status-idle);
+    background: color-mix(in srgb, #f0a63a 12%, transparent);
+    border: 1px solid color-mix(in srgb, #f0a63a 35%, transparent);
+    border-left: 4px solid #f0a63a;
+    color: var(--text-default, var(--text-normal));
+}
+
+.vc-warning-card h4 {
+    color: #f0a63a;
 }
 
 .vc-backup-restore-card {

@@ -54,8 +54,13 @@
     font-family: var(--font-primary);
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.2857;
-    color: var(--white);
+    line-height: 1.4;
+    color: var(--text-default, var(--text-normal));
+}
+
+.vc-notice-text strong {
+    font-weight: 700;
+    color: var(--vc-notice-accent);
 }
 
 .vc-notice-text p {
@@ -70,46 +75,42 @@
     margin: auto 0 auto 16px;
 }
 
-/* Info variant */
+/* Variants: a tinted card with a solid stripe on the left, so the kind of
+   notice is clear at a glance in both dark and light themes. */
+.vc-notice-container {
+    --vc-notice-accent: #5865f2;
+    background: color-mix(in srgb, var(--vc-notice-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--vc-notice-accent) 35%, transparent);
+    border-left: 4px solid var(--vc-notice-accent);
+    padding: 10px 12px;
+}
+
+.vc-notice-icon {
+    color: var(--vc-notice-accent);
+}
+
+/* Info: blue */
 .vc-notice-info {
-    background: var(--background-feedback-mod-info);
-    border: 1px solid var(--icon-feedback-info);
-    color: var(--text-feedback-info);
+    --vc-notice-accent: #4f8cff;
 }
 
-.vc-notice-info .vc-notice-icon {
-    color: var(--icon-feedback-info);
-}
-
-/* Warning variant */
+/* Warning: amber */
 .vc-notice-warning {
-    background: var(--background-feedback-mod-warning);
-    border: 1px solid var(--icon-feedback-warning);
-    color: var(--text-feedback-warning);
+    --vc-notice-accent: #f0a63a;
 }
 
-.vc-notice-warning .vc-notice-icon {
-    color: var(--icon-feedback-warning);
-}
-
-/* Danger variant */
+/* Danger: red */
 .vc-notice-danger {
-    background: var(--background-feedback-mod-critical);
-    border: 1px solid var(--icon-feedback-critical);
-    color: var(--text-feedback-critical);
+    --vc-notice-accent: #f0585d;
 }
 
-.vc-notice-danger .vc-notice-icon {
-    color: var(--icon-feedback-critical);
-}
-
-/* Positive variant */
+/* Positive: green */
 .vc-notice-positive {
-    background: var(--background-feedback-mod-positive);
-    border: 1px solid var(--icon-feedback-positive);
-    color: var(--text-feedback-positive);
+    --vc-notice-accent: #3ba55d;
 }
 
-.vc-notice-positive .vc-notice-icon {
-    color: var(--icon-feedback-positive);
+.vc-notice-container.vc-notice-hidden {
+    border-width: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }

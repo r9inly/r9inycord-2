@@ -86,22 +86,22 @@ function Updater() {
     return (
         <SettingsTab>
             <EquibopSection />
-            <Heading className={Margins.top16}>Update Preferences</Heading>
+            <Heading className={Margins.top16}>Updates</Heading>
             <Paragraph className={Margins.bottom20}>
-                Control how R9inycord 2 keeps itself up to date. You can choose to update automatically in the background or be notified when new updates are available.
+                Choose how R9inycord 2 gets new versions: install them by itself, or let you know so you can update when you want.
             </Paragraph>
 
             <div className="vc-settings-switches">
                 <FormSwitch
-                    title="Automatically update"
-                    description="When enabled, R9inycord 2 will automatically download and install updates in the background without asking for confirmation. You'll need to restart Discord to apply the changes."
+                    title="Update by Itself"
+                    description="Downloads and installs new versions in the background without asking. They take effect the next time Discord restarts."
                     value={settings.autoUpdate}
                     onChange={(v: boolean) => settings.autoUpdate = v}
                     hideBorder
                 />
                 <FormSwitch
-                    title="Get notified when an automatic update completes"
-                    description="Receive a notification when R9inycord 2 finishes downloading an update in the background, so you know when to restart Discord."
+                    title="Tell Me When an Update Is Ready"
+                    description="Shows a notification after an update installs by itself, so you know to restart Discord."
                     value={settings.autoUpdateNotification}
                     onChange={(v: boolean) => settings.autoUpdateNotification = v}
                     disabled={!settings.autoUpdate}
@@ -111,15 +111,15 @@ function Updater() {
 
             <Divider className={Margins.top20} />
 
-            <Heading className={Margins.top20}>Repository</Heading>
+            <Heading className={Margins.top20}>Where Updates Come From</Heading>
             <Paragraph className={Margins.bottom8}>
-                This is the GitHub repository where R9inycord 2 fetches updates from.
+                R9inycord 2 downloads its updates from this GitHub page.
             </Paragraph>
             <Paragraph color="text-subtle">
                 {repoPending
                     ? repo
                     : err
-                        ? "Failed to retrieve - check console"
+                        ? "Couldn't load it. Try restarting Discord."
                         : (
                             <Link href={repo}>
                                 {repo.split("/").slice(-2).join("/")}
@@ -131,7 +131,7 @@ function Updater() {
 
             <Divider className={Margins.top20} />
 
-            <Heading className={Margins.top20}>Updates</Heading>
+            <Heading className={Margins.top20}>Check for Updates</Heading>
             {isNewer ? <Newer {...commonProps} /> : <Updatable {...commonProps} />}
         </SettingsTab>
     );
