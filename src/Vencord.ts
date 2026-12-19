@@ -38,13 +38,13 @@ import { StartAt } from "@utils/types";
 import { SettingsRouter } from "@webpack/common";
 
 import { get as dsGet } from "./api/DataStore";
-import { showNotice } from "./api/Notices";
 import { showNotification } from "./api/Notifications";
 import { initPluginManager, PMLogger, startAllPlugins } from "./api/PluginManager";
 import { PlainSettings, Settings, SettingsStore } from "./api/Settings";
 import { areLocalSettingsDirty, getCloudSettings, getCloudSyncDirection, markLocalSettingsDirty, putCloudSettings, shouldCloudSync } from "./api/SettingsSync/cloudSync";
 import { relaunch } from "./utils/native";
 import { checkForUpdates, update, UpdateLogger } from "./utils/updater";
+import { closeUpdatePopup, showUpdatePopup } from "./utils/updatePopup";
 import { onceReady } from "./webpack";
 import { patches } from "./webpack/patchWebpack";
 
@@ -121,6 +121,15 @@ async function syncSettings() {
 
 let notifiedForUpdatesThisSession = false;
 
+function showRestartPopup() {
+    showUpdatePopup({
+        kicker: "Update installed",
+        title: "Restart to finish",
+        text: "R9inycord 2 is updated. Restart Discord to start using the new version.",
+        main: { text: "Restart now", onClick: () => relaunch() }
+    });
+}
+
 async function runUpdateCheck() {
     if (IS_UPDATER_DISABLED) return;
 
@@ -134,11 +143,7 @@ async function runUpdateCheck() {
                 if (notifiedForUpdatesThisSession) return;
                 notifiedForUpdatesThisSession = true;
 
-                showNotice(
-                    "R9inycord 2 has been updated!",
-                    "Restart",
-                    relaunch
-                );
+                showRestartPopup();
             }
             return;
         }
@@ -146,11 +151,37 @@ async function runUpdateCheck() {
         if (notifiedForUpdatesThisSession) return;
         notifiedForUpdatesThisSession = true;
 
-        showNotice(
-            "A new version of R9inycord 2 is available!",
-            "View Update",
-            () => openSettingsTabModal(UpdaterTab!)
-        );
+        showUpdatePopup({
+            kicker: "Update available",
+            title: "Update R9inycord 2?",
+            text: "A new version is ready. It only takes a few seconds, then you restart Discord.",
+            main: {
+                text: "Update now",
+                async onClick(button) {
+                    button.disabled = true;
+                    button.textContent = "Updating…";
+                    try {
+                        await update();
+                        showRestartPopup();
+                    } catch (err) {
+                        UpdateLogger.error("Update from popup failed", err);
+                        showUpdatePopup({
+                            kicker: "Update failed",
+                            title: "Couldn't update R9inycord 2",
+                            text: "Something went wrong while downloading the update. Check your internet and try again from the Updates page.",
+                            error: true,
+                            main: {
+                                text: "Open Updates",
+                                onClick() {
+                                    closeUpdatePopup();
+                                    openSettingsTabModal(UpdaterTab!);
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        });
     } catch (err) {
         UpdateLogger.error("Failed to check for updates", err);
     }
