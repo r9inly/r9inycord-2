@@ -5,7 +5,8 @@
  */
 
 // Badges and the plugin block list live as two small JSON files in the
-// r9inly/r9inycord GitHub repo (data/badges.json and data/safety.json).
+// r9inly/r9inycord-2 GitHub repo (data/badges.json and data/safety.json).
+// Changing only those files doesn't publish a new release.
 // Everyone reads them; only the owner panel writes them, with the owner's own
 // GitHub key that is kept on the owner's computer.
 
@@ -13,7 +14,7 @@ import { Logger } from "@utils/Logger";
 
 export const R9_OWNER_ID = "460181377338572810";
 
-const REPO = "r9inly/r9inycord";
+const REPO = "r9inly/r9inycord-2";
 const API = `https://api.github.com/repos/${REPO}/contents/data/`;
 
 export const remoteLogger = new Logger("R9inycord", "#8b6fd0");
@@ -33,7 +34,7 @@ export const BADGE_TYPES: Record<BadgeKey, BadgeType> = {
     helper: { name: "R9inycord 2 Helper", detail: "Helps people in the R9inycord 2 support server." },
 };
 
-export const badgeIcon = (key: BadgeKey) => `https://r9inly.github.io/r9inycord/badges/${key}.png`;
+export const badgeIcon = (key: BadgeKey) => `https://raw.githubusercontent.com/r9inly/r9inycord-2/main/assets/badges/${key}.png`;
 
 export interface BadgesFile {
     users: Record<string, BadgeKey[]>;
@@ -90,7 +91,7 @@ export async function writeRemote<T>(file: string, data: T, sha: string | undefi
     });
     if (!res.ok) {
         const reason = res.status === 401 || res.status === 403
-            ? "your GitHub key doesn't have permission to change the r9inly/r9inycord repo"
+            ? "your GitHub key doesn't have permission to change the r9inly/r9inycord-2 repo"
             : res.status === 409
                 ? "someone changed the list at the same time, try again"
                 : `GitHub answered ${res.status}`;

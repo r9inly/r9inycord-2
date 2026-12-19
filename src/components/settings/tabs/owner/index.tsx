@@ -53,7 +53,7 @@ function GitHubKey({ token, setToken }: { token: string; setToken(t: string): vo
         <section>
             <Heading>Your GitHub key</Heading>
             <Paragraph className={Margins.bottom8}>
-                Badges and the block list are saved in your <b>r9inly/r9inycord</b> GitHub repo. The panel needs a GitHub key to change them. It stays on this computer only.
+                Badges and the block list are saved in your <b>r9inly/r9inycord-2</b> GitHub repo. The panel needs a GitHub key to change them. It stays on this computer only.
             </Paragraph>
             {saved
                 ? (
@@ -63,7 +63,7 @@ function GitHubKey({ token, setToken }: { token: string; setToken(t: string): vo
                 )
                 : (
                     <Notice.Info className={Margins.bottom8}>
-                        On GitHub, go to Settings → Developer settings → Fine-grained tokens → Generate new token. Pick only the <b>r9inly/r9inycord</b> repo and set <b>Contents</b> to Read and write. Paste it below.
+                        On GitHub, go to Settings → Developer settings → Fine-grained tokens → Generate new token. Pick only the <b>r9inly/r9inycord-2</b> repo and set <b>Contents</b> to Read and write. Paste it below.
                     </Notice.Info>
                 )}
             <div className="r9-owner-row">
