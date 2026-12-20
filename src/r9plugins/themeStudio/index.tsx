@@ -8,7 +8,7 @@
 
 import { definePluginSettings } from "@api/Settings";
 import { managedStyleRootNode } from "@api/Styles";
-import { PaintbrushIcon } from "@components/Icons";
+import { PencilSparkleIcon } from "@components/Icons";
 import { openSettingsTabModal } from "@components/settings/tabs/BaseTab";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
@@ -93,7 +93,7 @@ export default definePlugin({
             key: "equicord_theme_studio",
             title: "Theme Studio",
             Component: require("./StudioTab").default,
-            Icon: PaintbrushIcon
+            Icon: PencilSparkleIcon
         });
 
         applyDesign(settings.store.design);

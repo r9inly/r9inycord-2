@@ -5,7 +5,7 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { BackupRestoreIcon, ClockIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, SafetyIcon, UpdaterIcon } from "@components/Icons";
+import { BackupRestoreIcon, HammerAndChiselIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, SafetyIcon, UpdaterIcon } from "@components/Icons";
 import {
     BackupAndRestoreTab,
     ChangelogTab,
@@ -25,6 +25,9 @@ import definePlugin, { IconProps, OptionType } from "@utils/types";
 import { waitFor } from "@webpack";
 import { React, UserStore } from "@webpack/common";
 import type { ComponentType, PropsWithChildren, ReactNode } from "react";
+
+// Shown right under Themes, in this order, so everything about how Discord looks sits together
+const THEME_ENTRY_KEYS = ["equicord_theme_studio", "equicord_theme_library"];
 
 const enum LayoutType {
     ROOT = 0,
@@ -205,6 +208,9 @@ export default definePlugin({
                 Component: ThemesTab,
                 Icon: PaintbrushIcon
             }),
+            ...this.customEntries.filter(e => THEME_ENTRY_KEYS.includes(e.key))
+                .sort((a, b) => THEME_ENTRY_KEYS.indexOf(a.key) - THEME_ENTRY_KEYS.indexOf(b.key))
+                .map(buildEntry),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "equicord_updater",
                 title: "Updates",
@@ -214,7 +220,7 @@ export default definePlugin({
             }),
             buildEntry({
                 key: "equicord_changelog",
-                title: "Changelog",
+                title: "What's New",
                 Component: ChangelogTab,
                 Icon: LogIcon,
             }),
@@ -228,7 +234,7 @@ export default definePlugin({
                 key: "equicord_diagnostics",
                 title: "Diagnostics",
                 Component: DiagnosticsTab,
-                Icon: ClockIcon
+                Icon: HammerAndChiselIcon
             }),
             UserStore?.getCurrentUser?.()?.id === R9_OWNER_ID && buildEntry({
                 key: "equicord_owner",
@@ -242,7 +248,7 @@ export default definePlugin({
                 Component: PatchHelperTab,
                 Icon: PatchHelperIcon
             }),
-            ...this.customEntries.map(buildEntry)
+            ...this.customEntries.filter(e => !THEME_ENTRY_KEYS.includes(e.key)).map(buildEntry)
         ].filter(isTruthy);
 
         const equicordSection: SettingsLayoutNode = {
