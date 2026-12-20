@@ -471,7 +471,7 @@ export default definePlugin({
                                 <p>Update first, then ask in support if it still happens.</p>
                             </>
                         ),
-                        main: { text: "Update and restart", onClick: forceUpdate },
+                        main: { text: "Update and restart", onClick: async () => { await forceUpdate(); } },
                         second: { text: "See what's new", onClick: () => openSettingsTabModal(UpdaterTab!) },
                     });
                     return;
