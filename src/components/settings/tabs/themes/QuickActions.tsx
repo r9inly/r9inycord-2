@@ -5,11 +5,11 @@
  */
 
 import { Settings } from "@api/Settings";
-import { FolderIcon, PaintbrushIcon, PencilIcon, PlusIcon, RestartIcon } from "@components/Icons";
+import { ColorPaletteIcon, FolderIcon, PaintbrushIcon, PencilIcon, PencilSparkleIcon, PlusIcon, RestartIcon } from "@components/Icons";
 import { QuickAction, QuickActionCard } from "@components/settings";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
 import { findLazy } from "@webpack";
-import { React } from "@webpack/common";
+import { React, SettingsRouter } from "@webpack/common";
 import type { ComponentType, Ref, SyntheticEvent } from "react";
 
 import Plugins from "~plugins";
@@ -64,6 +64,20 @@ export function QuickActionsSection({ fileInputRef, onFileUpload, refreshLocalTh
                 action={() => VencordNative.quickCss.openEditor()}
                 Icon={PaintbrushIcon}
             />
+            {Settings.plugins.ThemeStudio?.enabled && (
+                <QuickAction
+                    text="Theme Studio"
+                    action={() => SettingsRouter.openUserSettings("equicord_theme_studio_panel")}
+                    Icon={PencilSparkleIcon}
+                />
+            )}
+            {Settings.plugins.ThemeLibrary?.enabled && (
+                <QuickAction
+                    text="Theme Library"
+                    action={() => SettingsRouter.openUserSettings("equicord_theme_library_panel")}
+                    Icon={ColorPaletteIcon}
+                />
+            )}
             {Settings.plugins.ClientTheme.enabled && (
                 <QuickAction
                     text="Edit ClientTheme"

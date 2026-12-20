@@ -75,6 +75,38 @@ ipcMain.handle(IpcEvents.RELAUNCH_APP, () => {
     app.exit(0);
 });
 
+// Memory for the Diagnostics page. Freeing asks Chromium to act as if the computer were low on
+// memory: it drops cached images and runs garbage collection. Nothing visible changes.
+let freedKilobytes = 0;
+const usedKilobytes = () => app.getAppMetrics().reduce((total, { memory }) => total + memory.workingSetSize, 0);
+ipcMain.handle(IpcEvents.GET_MEMORY_STATS, () => ({
+    usedMb: Math.round(usedKilobytes() / 1024),
+    freedMb: Math.round(freedKilobytes / 1024),
+}));
+ipcMain.handle(IpcEvents.TRIM_MEMORY, async () => {
+    const before = usedKilobytes();
+    for (const win of BrowserWindow.getAllWindows()) {
+        if (win.isDestroyed()) continue;
+        const dbg = win.webContents.debugger;
+        const attached = dbg.isAttached();
+        try {
+            if (!attached) dbg.attach("1.3");
+            await dbg.sendCommand("Memory.simulatePressureNotification", { level: "critical" });
+            await dbg.sendCommand("HeapProfiler.collectGarbage");
+        } catch {
+            // DevTools may own the debugger; freeing memory is best effort.
+        } finally {
+            if (!attached && dbg.isAttached()) {
+                try { dbg.detach(); } catch { }
+            }
+        }
+    }
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    const freed = Math.max(0, before - usedKilobytes());
+    freedKilobytes += freed;
+    return Math.round(freed / 1024);
+});
+
 ipcMain.handle(IpcEvents.OPEN_EXTERNAL, (_, url) => {
     try {
         var { protocol } = new URL(url);

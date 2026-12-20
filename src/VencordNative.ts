@@ -86,6 +86,8 @@ export default {
         getVersions: () => process.versions as Partial<NodeJS.ProcessVersions>,
         supportsWindowsMaterial: () => sendSync<boolean>(IpcEvents.SUPPORTS_WINDOWS_MATERIAL),
         openExternal: (url: string) => invoke<void>(IpcEvents.OPEN_EXTERNAL, url),
+        getMemoryStats: () => invoke<{ usedMb: number; freedMb: number; }>(IpcEvents.GET_MEMORY_STATS),
+        trimMemory: () => invoke<number>(IpcEvents.TRIM_MEMORY),
         getRendererCss: () => invoke<string>(IpcEvents.GET_RENDERER_CSS),
         onRendererCssUpdate: (cb: (newCss: string) => void) => {
             if (!IS_DEV) return;

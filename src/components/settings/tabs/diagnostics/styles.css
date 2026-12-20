@@ -1,0 +1,96 @@
+.r9-diag-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+
+.r9-diag-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--background-mod-subtle, rgb(255 255 255 / 4%));
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+}
+
+.r9-diag-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-strong, var(--header-primary));
+}
+
+.r9-diag-label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.r9-diag-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.r9-diag-table {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.r9-diag-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(80px, 2fr) 76px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--background-mod-subtle, rgb(255 255 255 / 3%));
+    color: var(--text-default, var(--text-normal));
+    font-size: 14px;
+    text-align: left;
+}
+
+.r9-diag-health-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border: 1px solid color-mix(in srgb, #f0a63a 30%, transparent);
+    cursor: pointer;
+}
+
+.r9-diag-health-row:hover {
+    background: color-mix(in srgb, #f0a63a 10%, transparent);
+}
+
+.r9-diag-name {
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.r9-diag-problem {
+    color: #f0a63a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.r9-diag-meter {
+    height: 8px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 6%);
+    overflow: hidden;
+}
+
+.r9-diag-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #6d4ad1, #a78bfa);
+}
+
+.r9-diag-time {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 13px;
+}

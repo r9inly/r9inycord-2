@@ -32,18 +32,21 @@ export * as WebpackPatcher from "./webpack/patchWebpack";
 export { PlainSettings, Settings };
 
 import { enableStyle, initStyles } from "@api/Styles";
-import { openSettingsTabModal, UpdaterTab } from "@components/settings";
+import { DiagnosticsTab, openSettingsTabModal, UpdaterTab } from "@components/settings";
+import { getBrokenPlugins } from "@components/settings/tabs/diagnostics";
 import { debounce } from "@shared/debounce";
 import { StartAt } from "@utils/types";
 import { SettingsRouter } from "@webpack/common";
 
-import { get as dsGet } from "./api/DataStore";
+import { get as dsGet, set as dsSet } from "./api/DataStore";
+import { showNotice } from "./api/Notices";
 import { showNotification } from "./api/Notifications";
 import { initPluginManager, PMLogger, startAllPlugins } from "./api/PluginManager";
 import { PlainSettings, Settings, SettingsStore } from "./api/Settings";
 import { areLocalSettingsDirty, getCloudSettings, getCloudSyncDirection, markLocalSettingsDirty, putCloudSettings, shouldCloudSync } from "./api/SettingsSync/cloudSync";
 import { relaunch } from "./utils/native";
 import { startSafetyChecks } from "./utils/r9Safety";
+import { IS_SAFE_MODE } from "./utils/safeMode";
 import { checkForUpdates, update, UpdateLogger } from "./utils/updater";
 import { closeUpdatePopup, showUpdatePopup } from "./utils/updatePopup";
 import { onceReady } from "./webpack";
@@ -122,6 +125,25 @@ async function syncSettings() {
 
 let notifiedForUpdatesThisSession = false;
 
+// Once most of Discord has loaded, say if a Discord update broke part of some plugins. Only once per
+// new set of plugins, usually right after a Discord update, so it doesn't nag.
+function watchPluginHealth() {
+    setTimeout(async () => {
+        const broken = getBrokenPlugins();
+        if (!broken.length) return;
+        const key = broken.join(",");
+        if (await dsGet("r9_notified_broken_plugins") === key) return;
+        await dsSet("r9_notified_broken_plugins", key);
+        showNotification({
+            title: broken.length === 1 ? `${broken[0]} needs a fix for this Discord version` : `${broken.length} plugins need a fix for this Discord version`,
+            body: "Discord changed code they rely on, so part of what they do may not work until R9inycord 2 updates them. Click to see which.",
+            color: "#f0a63a",
+            noPersist: true,
+            onClick: () => openSettingsTabModal(DiagnosticsTab)
+        });
+    }, 30_000);
+}
+
 function showRestartPopup() {
     showUpdatePopup({
         kicker: "Update installed",
@@ -193,6 +215,12 @@ async function init() {
     startAllPlugins(StartAt.WebpackReady);
 
     if (!IS_REPORTER) startSafetyChecks();
+
+    if (IS_SAFE_MODE) {
+        showNotice("Safe mode: R9inycord 2's plugins, themes and custom CSS are off for this start.", "Restart normally", relaunch);
+    } else if (!IS_REPORTER) {
+        watchPluginHealth();
+    }
 
     syncSettings();
 

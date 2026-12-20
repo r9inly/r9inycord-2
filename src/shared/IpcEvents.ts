@@ -19,6 +19,8 @@
 export const enum IpcEvents {
     INIT_FILE_WATCHERS = "VencordInitFileWatchers",
     RELAUNCH_APP = "R9RelaunchApp",
+    GET_MEMORY_STATS = "R9GetMemoryStats",
+    TRIM_MEMORY = "R9TrimMemory",
     QUICK_CSS_UPDATE = "VencordQuickCssUpdate",
     OPEN_QUICKCSS = "VencordOpenQuickCss",
     GET_QUICK_CSS = "VencordGetQuickCss",

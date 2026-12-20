@@ -33,6 +33,7 @@ import { Logger } from "@utils/Logger";
 import { onlyOnce } from "@utils/onlyOnce";
 import { canonicalizeFind, canonicalizeReplacement } from "@utils/patches";
 import { isPluginBlocked } from "@utils/r9Remote";
+import { IS_SAFE_MODE } from "@utils/safeMode";
 import { DefinedSettings, Patch, Plugin, PluginDef, PluginSettingDef, ReporterTestable, StartAt } from "@utils/types";
 import { FluxEvents } from "@vencord/discord-types";
 import { FluxDispatcher } from "@webpack/common";
@@ -55,7 +56,11 @@ export const PMLogger = logger;
 let enabledPluginsSubscribedFlux = false;
 const subscribedFluxEventsPlugins = new Set<string>();
 
+/** How long each plugin's start took this session, for the Diagnostics page */
+export const pluginStartTimes = new Map<string, number>();
+
 export function isPluginEnabled(p: string) {
+    if (IS_SAFE_MODE && !Plugins[p]?.required && !Plugins[p]?.isDependency && !p.endsWith("API")) return false;
     if (!Plugins[p]?.required && isPluginBlocked(p)) return false;
     return (
         Plugins[p]?.required ||
@@ -233,11 +238,14 @@ export const startPlugin = traceFunction("startPlugin", function startPlugin(p: 
             logger.warn(`${name} already started`);
             return false;
         }
+        const startedAt = performance.now();
         try {
             p.start();
         } catch (e) {
             logger.error(`Failed to start ${name}\n`, e);
             return false;
+        } finally {
+            pluginStartTimes.set(name, performance.now() - startedAt);
         }
     }
 

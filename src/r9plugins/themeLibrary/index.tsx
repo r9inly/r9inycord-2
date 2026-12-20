@@ -15,9 +15,10 @@ import { settings } from "./utils/settings";
 
 export default definePlugin({
     name: "ThemeLibrary",
-    description: "A library of themes for R9inycord 2.",
+    description: "Browse, preview and install themes made by the community. Opens as Theme Library in R9inycord 2 settings.",
     tags: ["Appearance", "Customisation"],
     authors: [EquicordDevs.Fafa],
+    enabledByDefault: true,
     settings,
     toolboxActions: {
         "Open Theme Library": () => {

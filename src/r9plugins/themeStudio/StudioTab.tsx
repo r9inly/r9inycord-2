@@ -1,0 +1,246 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import "./styles.css";
+
+import { Button } from "@components/Button";
+import { FormSwitch } from "@components/FormSwitch";
+import { Heading } from "@components/Heading";
+import { Margins } from "@components/margins";
+import { Paragraph } from "@components/Paragraph";
+import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
+import { debounce } from "@shared/debounce";
+import { copyToClipboard } from "@utils/clipboard";
+import { classNameFactory } from "@utils/css";
+import { saveFile } from "@utils/web";
+import { React, showToast, Slider, TextInput, useMemo, useState } from "@webpack/common";
+
+import { applyDesign, getThemeCss, saveDesign, settings } from ".";
+import { DISCORD_ACCENT, DISCORD_BACKGROUND, DISCORD_DESIGN, FONTS, fromShareCode, isSameDesign, normalizeDesign, PRESETS, randomDesign, ThemeDesign, toShareCode, toThemeFile } from "./design";
+import { LookPreview } from "./LookPreview";
+
+const cl = classNameFactory("r9-studio-");
+
+const SAVE_DELAY = 400;
+
+function ColorField({ label, hint, value, fallback, onChange }: { label: string; hint: string; value: string; fallback: string; onChange(value: string): void; }) {
+
+    return (
+        <div className={cl("color")}>
+            {/* Native color input: fires on every movement and, unlike Discord's picker, is always available */}
+            <input
+                className={cl("swatch")}
+                type="color"
+                aria-label={label}
+                value={value || fallback}
+                onChange={event => onChange(event.currentTarget.value)}
+            />
+            <div className={cl("color-text")}>
+                <div className={cl("label")}>{label}</div>
+                <Paragraph>{hint}</Paragraph>
+            </div>
+            {value && <Button variant="secondary" size="small" onClick={() => onChange("")}>{"Reset"}</Button>}
+        </div>
+    );
+}
+
+/** A row of choices where one is picked, like Discord's segmented controls */
+function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; style?: React.CSSProperties; }[]; onChange(value: T): void; }) {
+    return (
+        <div className={cl("field")}>
+            <div className={cl("label")}>{label}</div>
+            <div className={cl("choices")} role="radiogroup" aria-label={label}>
+                {options.map(option => (
+                    <button
+                        key={option.value}
+                        role="radio"
+                        aria-checked={option.value === value}
+                        className={cl("choice", { "choice-selected": option.value === value })}
+                        style={option.style}
+                        onClick={() => onChange(option.value)}
+                    >
+                        {option.label}
+                    </button>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// A different message each time
+const COPIED = ["Theme copied to your clipboard", "Copied, ready to paste.", "In your clipboard, ready to go."];
+let copies = 0;
+
+function StudioTab() {
+    const [design, setDesign] = useState(() => normalizeDesign(settings.store.design));
+    const [code, setCode] = useState("");
+
+    // Discord follows every movement of a slider, the settings file only needs where it ends up
+    const save = useMemo(() => debounce(saveDesign, SAVE_DELAY), []);
+
+    function change(next: ThemeDesign) {
+        setDesign(next);
+        applyDesign(next);
+        save(next);
+    }
+
+    async function copyCss() {
+        await copyToClipboard(toThemeFile(getThemeCss(design)));
+        showToast({ text: COPIED[copies++ % COPIED.length], variant: "success", position: "bottom" });
+    }
+
+    async function copyCode() {
+        await copyToClipboard(toShareCode(design));
+        showToast({ text: "Share code copied", variant: "success", position: "bottom" });
+    }
+
+    function applyCode() {
+        const shared = fromShareCode(code);
+        if (!shared) {
+            showToast({ text: "That isn't a Theme Studio code", variant: "critical", position: "bottom" });
+            return;
+        }
+
+        change(shared);
+        setCode("");
+        showToast({ text: "Look applied", variant: "success", position: "bottom" });
+    }
+
+    function surprise() {
+        change(randomDesign());
+    }
+
+    function exportFile() {
+        saveFile(new File([toThemeFile(getThemeCss(design))], "r9inycord-studio.theme.css", { type: "text/css" }));
+    }
+
+    return (
+        <SettingsTab>
+            <div className={cl("hero")}>
+                <div className={cl("hero-preview")}><LookPreview design={design} /></div>
+                <div className={cl("hero-text")}>
+                    <Paragraph>{"Everything here changes Discord as you drag. There's nothing to save and no code to write."}</Paragraph>
+                    <div className={cl("actions")}>
+                        <Button size="small" onClick={surprise}>{"Surprise me"}</Button>
+                        <Button size="small" variant="secondary" onClick={() => change(DISCORD_DESIGN)}>{"Back to Discord's look"}</Button>
+                    </div>
+                </div>
+            </div>
+
+            <section className={Margins.bottom20}>
+                <Heading>{"Start from a look"}</Heading>
+                <div className={cl("presets")}>
+                    {PRESETS.map(preset => (
+                        <button
+                            key={preset.name}
+                            className={cl("preset", { active: isSameDesign(preset.design, design) })}
+                            onClick={() => change(preset.design)}
+                        >
+                            <LookPreview design={preset.design} />
+                            <span className={cl("preset-name")}>{preset.name}</span>
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <section className={Margins.bottom20}>
+                <Heading>{"Colors"}</Heading>
+                <ColorField
+                    label={"Accent"}
+                    hint={"Buttons, links and switches."}
+                    value={design.accent}
+                    fallback={DISCORD_ACCENT}
+                    onChange={accent => change({ ...design, accent })}
+                />
+                <ColorField
+                    label={"Background"}
+                    hint={"Applies to Discord's dark themes."}
+                    value={design.background}
+                    fallback={DISCORD_BACKGROUND}
+                    onChange={background => change({ ...design, background })}
+                />
+            </section>
+
+            <section className={Margins.bottom20}>
+                <Heading>{"Type"}</Heading>
+                <Choices
+                    label={"Typeface"}
+                    value={design.font ?? ""}
+                    options={[
+                        { value: "", label: "Discord" },
+                        { value: "system", label: "System", style: { fontFamily: FONTS.system } },
+                        { value: "geometric", label: "Geometric", style: { fontFamily: FONTS.geometric } },
+                        { value: "serif", label: "Serif", style: { fontFamily: FONTS.serif } },
+                        { value: "mono", label: "Mono", style: { fontFamily: FONTS.mono } }
+                    ]}
+                    onChange={font => change({ ...design, font })}
+                />
+            </section>
+
+            <section className={Margins.bottom20}>
+                <Heading>{"Shape"}</Heading>
+
+                <div className={cl("label")}>{"Corners"}</div>
+                <Slider
+                    markers={[0, 0.5, 1, 1.5, 2]}
+                    minValue={0}
+                    maxValue={2}
+                    initialValue={design.radius}
+                    stickToMarkers={false}
+                    asValueChanges={radius => change({ ...design, radius })}
+                    onValueRender={value => `${Math.round(value * 100)}%`}
+                />
+
+                <div className={cl("label")}>{"Glass menus"}</div>
+                <Slider
+                    markers={[0, 6, 12, 18, 24]}
+                    minValue={0}
+                    maxValue={24}
+                    initialValue={design.glass}
+                    stickToMarkers={false}
+                    asValueChanges={glass => change({ ...design, glass: Math.round(glass) })}
+                    onValueRender={value => `${Math.round(value)} px`}
+                />
+
+                <Choices
+                    label={"Scrollbars"}
+                    value={design.scrollbars ?? ""}
+                    options={[
+                        { value: "", label: "Discord" },
+                        { value: "accent", label: "Accent color" },
+                        { value: "hidden", label: "Hidden" }
+                    ]}
+                    onChange={scrollbars => change({ ...design, scrollbars })}
+                />
+
+                <FormSwitch
+                    title={"Flat"}
+                    description={"Takes the shadows off menus, pop-ups and cards."}
+                    value={!!design.flat}
+                    onChange={flat => change({ ...design, flat })}
+                    hideBorder
+                />
+            </section>
+
+            <section className={Margins.bottom20}>
+                <Heading>{"Share"}</Heading>
+                <Paragraph className={Margins.bottom8}>{"A short code for this look. Anyone with R9inycord 2 can paste it here to get the same one."}</Paragraph>
+                <div className={cl("share")}>
+                    <TextInput placeholder="ECS1:..." value={code} onChange={setCode} />
+                    <Button size="small" disabled={!code.trim()} onClick={applyCode}>{"Apply"}</Button>
+                    <Button size="small" variant="secondary" onClick={copyCode}>{"Copy code"}</Button>
+                </div>
+            </section>
+
+            <div className={cl("actions")}>
+                <Button onClick={exportFile}>{"Export theme"}</Button>
+                <Button variant="secondary" onClick={copyCss}>{"Copy CSS"}</Button>
+            </div>
+        </SettingsTab>
+    );
+}
+
+export default wrapTab(StudioTab, "Theme Studio");

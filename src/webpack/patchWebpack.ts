@@ -27,6 +27,15 @@ export const SYM_PATCHED_BY = Symbol("WebpackPatcher.patchedBy");
 export const allWebpackInstances = new Set<AnyWebpackRequire>();
 
 export const patchTimings = [] as Array<[plugin: string, moduleId: PropertyKey, match: PatchReplacement["match"], totalTime: number]>;
+/** Time each plugin spent rewriting Discord's code this session, for the Diagnostics page */
+export const patchTimeByPlugin = new Map<string, number>();
+/** Each plugin's changes that found their spot but didn't apply this session, for the Diagnostics page */
+export const patchProblems = new Map<string, Set<string>>();
+const notePatchProblem = (plugin: string, match: PatchReplacement["match"]) => {
+    let problems = patchProblems.get(plugin);
+    if (!problems) patchProblems.set(plugin, problems = new Set());
+    problems.add(String(match));
+};
 
 export const getBuildNumber = makeLazy(() => {
     return Number(window.GLOBAL_ENV?.BUILD_NUMBER ?? -1);
@@ -555,9 +564,11 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory, 
                 if (IS_REPORTER) {
                     patchTimings.push([patch.plugin, moduleId, replacement.match, totalTime]);
                 }
+                patchTimeByPlugin.set(patch.plugin, (patchTimeByPlugin.get(patch.plugin) ?? 0) + totalTime);
 
                 if (newPatchedCode === patchedCode) {
                     if (!(patch.noWarn || replacement.noWarn)) {
+                        notePatchProblem(patch.plugin, replacement.match);
                         logger.warn(`Patch by ${patch.plugin} had no effect (Module id is ${String(moduleId)}): ${replacement.match}`);
                         if (IS_DEV) {
                             logger.debug("Function Source:\n", patchedCode);
@@ -612,6 +623,7 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory, 
                 // It's an expected error and causes no issues.
                 const shouldSuppressError = patch.plugin === "ContextMenuAPI" && err instanceof SyntaxError && err.message.includes("arguments");
                 if (!shouldSuppressError) {
+                    notePatchProblem(patch.plugin, replacement.match);
                     logger.error(`Patch by ${patch.plugin} errored (Module id is ${String(moduleId)}): ${replacement.match}\n`, err);
 
                     if (IS_COMPANION_TEST)

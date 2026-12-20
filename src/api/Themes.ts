@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { IS_SAFE_MODE } from "@utils/safeMode";
 import { Settings, SettingsStore, type ThemeActivationMode } from "@api/Settings";
 import { createAndAppendStyle } from "@utils/css";
 import { isNonNullish } from "@utils/guards";
@@ -144,7 +145,7 @@ function updatePopoutWindows() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    if (IS_USERSCRIPT) return;
+    if (IS_USERSCRIPT || IS_SAFE_MODE) return;
 
     initThemes();
 
@@ -168,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }, { once: true });
 
 export function initQuickCssThemeStore(themeStore: ThemeStore) {
-    if (IS_USERSCRIPT) return;
+    if (IS_USERSCRIPT || IS_SAFE_MODE) return;
 
     initThemes();
 

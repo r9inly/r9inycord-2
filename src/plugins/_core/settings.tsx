@@ -5,10 +5,11 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { BackupRestoreIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, SafetyIcon, UpdaterIcon } from "@components/Icons";
+import { BackupRestoreIcon, ClockIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, SafetyIcon, UpdaterIcon } from "@components/Icons";
 import {
     BackupAndRestoreTab,
     ChangelogTab,
+    DiagnosticsTab,
     OwnerTab,
     PatchHelperTab,
     PluginsTab,
@@ -222,6 +223,12 @@ export default definePlugin({
                 title: "Backup & Restore",
                 Component: BackupAndRestoreTab,
                 Icon: BackupRestoreIcon
+            }),
+            buildEntry({
+                key: "equicord_diagnostics",
+                title: "Diagnostics",
+                Component: DiagnosticsTab,
+                Icon: ClockIcon
             }),
             UserStore?.getCurrentUser?.()?.id === R9_OWNER_ID && buildEntry({
                 key: "equicord_owner",
