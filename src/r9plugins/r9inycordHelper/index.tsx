@@ -7,12 +7,14 @@
 import { definePluginSettings, migratePluginSettings, Settings } from "@api/Settings";
 import { ConfirmModal } from "@components/ConfirmModal";
 import { openR9Dialog } from "@components/R9Dialog";
-import { Devs, EquicordDevs, GUILD_ID, SUPPORT_CHANNEL_ID, SUPPORT_CHANNEL_IDS, VC_SUPPORT_CHANNEL_IDS } from "@utils/constants";
+import { Devs, EquicordDevs, SUPPORT_CHANNEL_IDS, VC_SUPPORT_CHANNEL_IDS } from "@utils/constants";
+import { openInviteModal } from "@utils/discord";
 import { isAnyPluginDev } from "@utils/misc";
+import { R9_INVITE_CODE } from "@utils/r9";
 import definePlugin from "@utils/types";
 import { RenderModalProps } from "@vencord/discord-types";
 import { findByPropsLazy } from "@webpack";
-import { GuildStore, NavigationRouter, openModal, UserStore } from "@webpack/common";
+import { GuildStore, openModal, UserStore } from "@webpack/common";
 
 import { PluginButtons } from "./pluginButtons";
 import { PluginCards } from "./pluginCards";
@@ -163,7 +165,8 @@ export default definePlugin({
                     main: {
                         text: "Go to R9inycord 2 support",
                         onClick() {
-                            NavigationRouter.transitionTo(`/channels/${GUILD_ID}/${SUPPORT_CHANNEL_ID}`);
+                            // The R9inycord 2 support server: joins it if needed, opens it if already in
+                            openInviteModal(R9_INVITE_CODE).catch(() => VencordNative.native.openExternal(`https://discord.gg/${R9_INVITE_CODE}`));
                         },
                     },
                     second: { text: "Stay here", onClick() { clicked = true; } },
