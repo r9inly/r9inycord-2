@@ -27,7 +27,7 @@ import { React, UserStore } from "@webpack/common";
 import type { ComponentType, PropsWithChildren, ReactNode } from "react";
 
 // Shown right under Themes, in this order, so everything about how Discord looks sits together
-const THEME_ENTRY_KEYS = ["equicord_theme_studio", "equicord_theme_library"];
+const THEME_ENTRY_KEYS = ["equicord_theme_studio"];
 
 const enum LayoutType {
     ROOT = 0,

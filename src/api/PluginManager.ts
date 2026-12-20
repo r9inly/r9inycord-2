@@ -389,12 +389,6 @@ export const initPluginManager = onlyOnce(function init() {
     const pluginsValues = Object.values(Plugins);
     const settings = Settings.plugins;
 
-    // v2.0.30: Theme Library became on by default, but people who had it off before kept it off. Turn it on once.
-    if (!(Settings as any).r9ThemeLibraryOnce) {
-        (Settings as any).r9ThemeLibraryOnce = true;
-        if (settings.ThemeLibrary) settings.ThemeLibrary.enabled = true;
-    }
-
     const pluginKeysToBind: Array<keyof PluginDef & `${"on" | "render"}${string}`> = [
         "onBeforeMessageEdit", "onBeforeMessageSend", "onMessageClick",
         "renderMemberListDecorator", "renderMessageAccessory", "renderMessageDecoration",

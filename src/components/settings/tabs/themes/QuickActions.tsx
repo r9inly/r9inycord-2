@@ -5,7 +5,7 @@
  */
 
 import { Settings } from "@api/Settings";
-import { ColorPaletteIcon, FolderIcon, PaintbrushIcon, PencilIcon, PencilSparkleIcon, PlusIcon, RestartIcon } from "@components/Icons";
+import { FolderIcon, PaintbrushIcon, PencilIcon, PencilSparkleIcon, PlusIcon, RestartIcon } from "@components/Icons";
 import { QuickAction, QuickActionCard } from "@components/settings";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
 import { findLazy } from "@webpack";
@@ -69,13 +69,6 @@ export function QuickActionsSection({ fileInputRef, onFileUpload, refreshLocalTh
                     text="Theme Studio"
                     action={() => SettingsRouter.openUserSettings("equicord_theme_studio_panel")}
                     Icon={PencilSparkleIcon}
-                />
-            )}
-            {Settings.plugins.ThemeLibrary?.enabled && (
-                <QuickAction
-                    text="Theme Library"
-                    action={() => SettingsRouter.openUserSettings("equicord_theme_library_panel")}
-                    Icon={ColorPaletteIcon}
                 />
             )}
             {Settings.plugins.ClientTheme.enabled && (
