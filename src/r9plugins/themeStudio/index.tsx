@@ -24,6 +24,8 @@ const STYLE_ID = "ec-theme-studio";
 export const settings = definePluginSettings({
     design: {
         type: OptionType.CUSTOM,
+        description: "",
+        hidden: true,
         default: DISCORD_DESIGN as ThemeDesign
     }
 });
@@ -82,7 +84,7 @@ export default definePlugin({
     saveDesign,
     isSameDesign,
     useDesign: () => settings.use(["design"]).design,
-    openStudio: (onClosed?: () => void) => openSettingsTabModal(require("./StudioTab").default, onClosed),
+    openStudio: () => openSettingsTabModal(require("./StudioTab").default),
 
     startAt: StartAt.DOMContentLoaded,
 
