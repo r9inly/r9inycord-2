@@ -244,3 +244,19 @@
     color: white !important;
     background-color: rgb(80 82 90 / 80%) !important;
 }
+
+/* R9inycord 2 support card: white text on the purple so it reads clearly */
+.r9-support-card .vc-special-title,
+.r9-support-card .vc-special-text {
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(42 29 77 / 45%);
+}
+
+.r9-support-card .vc-special-title {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.r9-support-card .vc-special-text {
+    color: rgb(255 255 255 / 92%);
+}

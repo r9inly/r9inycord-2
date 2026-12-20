@@ -203,6 +203,7 @@ function EquicordSettings() {
                 </SpecialCard>
             ) : (
                 <SpecialCard
+                    className="r9-support-card"
                     title="Support R9inycord 2"
                     description="Enjoying R9inycord 2? Give it a star on GitHub, get help in the support server, or check the website for news and downloads."
                     cardImage={donateImage}
