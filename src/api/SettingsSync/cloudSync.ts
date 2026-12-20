@@ -5,6 +5,7 @@
  */
 
 import * as DataStore from "@api/DataStore";
+import { isPrivateDataStoreKey } from "@utils/privateKeys";
 import { showNotification } from "@api/Notifications";
 import { PlainSettings, Settings } from "@api/Settings";
 import { localStorage } from "@utils/localStorage";
@@ -87,7 +88,7 @@ async function buildLocalData(): Promise<Map<string, Uint8Array>> {
     const quickCss = await VencordNative.quickCss.get();
     if (quickCss) data.set("quickCss", encoder.encode(quickCss));
 
-    const dataStoreEntries = await DataStore.entries();
+    const dataStoreEntries = (await DataStore.entries())?.filter(([key]) => !isPrivateDataStoreKey(key));
     if (dataStoreEntries) data.set("dataStore", encoder.encode(JSON.stringify(dataStoreEntries)));
 
     return data;
@@ -114,7 +115,7 @@ async function applyDownloads(downloads: SyncResponse["downloads"]) {
             settingsChanged = true;
         } else if (dl.key === "dataStore") {
             try {
-                const entries = JSON.parse(text);
+                const entries = (JSON.parse(text) as [IDBValidKey, unknown][]).filter(([key]) => !isPrivateDataStoreKey(key));
                 await DataStore.setMany(entries);
                 settingsChanged = true;
             } catch (e) {
@@ -122,6 +123,7 @@ async function applyDownloads(downloads: SyncResponse["downloads"]) {
             }
         } else if (dl.key.startsWith("dataStore/")) {
             const dsKey = dl.key.slice("dataStore/".length);
+            if (isPrivateDataStoreKey(dsKey)) continue;
             try {
                 await DataStore.set(dsKey, JSON.parse(text));
                 settingsChanged = true;
