@@ -21,7 +21,7 @@ import { classNameFactory } from "@utils/css";
 import { relaunch } from "@utils/native";
 import { IS_SAFE_MODE, restartInSafeMode } from "@utils/safeMode";
 import { React, useEffect, useMemo, useState } from "@webpack/common";
-import { patchProblems, patchTimeByPlugin } from "@webpack/patchWebpack";
+import { patchProblems, patchTimeByPlugin } from "@webpack/patcher";
 
 const cl = classNameFactory("r9-diag-");
 
