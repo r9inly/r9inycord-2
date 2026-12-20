@@ -6,6 +6,7 @@
 
 import { PlainSettings } from "@api/Settings";
 import { Logger } from "@utils/Logger";
+import { isPrivateDataStoreKey } from "@utils/privateKeys";
 import { chooseFile, saveFile } from "@utils/web";
 import { moment, showToast } from "@webpack/common";
 
