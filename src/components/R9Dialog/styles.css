@@ -1,0 +1,179 @@
+.r9-dialog-wrap {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.r9-dialog {
+    --r9d-accent: #8b6fd0;
+    --r9d-accent-hover: #9a80db;
+    --r9d-kicker: #b9a6ee;
+
+    position: relative;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    padding: 20px;
+    border-radius: 16px;
+    pointer-events: auto;
+    font-family: var(--font-primary, sans-serif);
+    color: #f2f3f5;
+    background:
+        radial-gradient(
+            120% 80% at 0% 0%,
+            color-mix(in srgb, var(--r9d-accent) 16%, transparent),
+            transparent 60%
+        ),
+        #1e1f22;
+    border: 1px solid rgb(255 255 255 / 8%);
+    box-shadow:
+        0 24px 60px rgb(0 0 0 / 55%),
+        inset 0 1px 0 rgb(255 255 255 / 4%);
+    animation: r9-dialog-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.r9-dialog-warn {
+    --r9d-accent: #e0a43a;
+    --r9d-accent-hover: #ecb352;
+    --r9d-kicker: #f0c070;
+}
+
+.r9-dialog-danger {
+    --r9d-accent: #e5484d;
+    --r9d-accent-hover: #ee5f63;
+    --r9d-kicker: #f28b8e;
+}
+
+.r9-dialog-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 28px;
+}
+
+.r9-dialog-logo {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+.r9-dialog-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--r9d-kicker);
+}
+
+.r9-dialog-title {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.r9-dialog-body {
+    margin: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #c4c7ce;
+}
+
+.r9-dialog-body p {
+    margin: 0;
+}
+
+.r9-dialog-body p + p {
+    margin-top: 8px;
+}
+
+.r9-dialog-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.r9-dialog-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition:
+        background-color 0.12s ease,
+        transform 0.12s ease;
+}
+
+.r9-dialog-btn:active {
+    transform: translateY(1px);
+}
+
+.r9-dialog-btn:focus-visible,
+.r9-dialog-x:focus-visible {
+    outline: 2px solid var(--r9d-kicker);
+    outline-offset: 2px;
+}
+
+.r9-dialog-second {
+    color: #f2f3f5;
+    background: #2b2d31;
+}
+
+.r9-dialog-second:hover {
+    background: #35373c;
+}
+
+.r9-dialog-main {
+    color: #fff;
+    background: var(--r9d-accent);
+}
+
+.r9-dialog-warn .r9-dialog-main {
+    color: #1e1f22;
+}
+
+.r9-dialog-main:hover {
+    background: var(--r9d-accent-hover);
+}
+
+.r9-dialog-main[disabled] {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.r9-dialog-x {
+    all: unset;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #a2a6af;
+}
+
+.r9-dialog-x:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 6%);
+}
+
+@keyframes r9-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .r9-dialog {
+        animation: none;
+    }
+}

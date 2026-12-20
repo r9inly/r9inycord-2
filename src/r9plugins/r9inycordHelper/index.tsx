@@ -6,12 +6,13 @@
 
 import { definePluginSettings, migratePluginSettings, Settings } from "@api/Settings";
 import { ConfirmModal } from "@components/ConfirmModal";
+import { openR9Dialog } from "@components/R9Dialog";
 import { Devs, EquicordDevs, GUILD_ID, SUPPORT_CHANNEL_ID, SUPPORT_CHANNEL_IDS, VC_SUPPORT_CHANNEL_IDS } from "@utils/constants";
 import { isAnyPluginDev } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { RenderModalProps } from "@vencord/discord-types";
 import { findByPropsLazy } from "@webpack";
-import { Alerts, GuildStore, NavigationRouter, openModal, UserStore } from "@webpack/common";
+import { GuildStore, NavigationRouter, openModal, UserStore } from "@webpack/common";
 
 import { PluginButtons } from "./pluginButtons";
 import { PluginCards } from "./pluginCards";
@@ -150,18 +151,25 @@ export default definePlugin({
             const selfId = UserStore.getCurrentUser()?.id;
             if (!selfId || isAnyPluginDev(selfId)) return;
             if (VC_SUPPORT_CHANNEL_IDS.includes(channelId) && !clicked) {
-                return Alerts.show({
-                    title: "Support Channel Warning",
-                    body: "Before asking for help. Check updates and if this issue is actually caused by R9inycord 2!",
-                    confirmText: "R9inycord 2 Support",
-                    onConfirm() {
-                        NavigationRouter.transitionTo(`/channels/${GUILD_ID}/${SUPPORT_CHANNEL_ID}`);
+                openR9Dialog({
+                    kicker: "Quick check",
+                    title: "Is this an R9inycord 2 problem?",
+                    body: (
+                        <>
+                            <p>This support channel isn't run by R9inycord 2, so they can't help with R9inycord 2 plugins or themes. Our support server can.</p>
+                            <p>Make sure you're on the latest update first.</p>
+                        </>
+                    ),
+                    main: {
+                        text: "Go to R9inycord 2 support",
+                        onClick() {
+                            NavigationRouter.transitionTo(`/channels/${GUILD_ID}/${SUPPORT_CHANNEL_ID}`);
+                        },
                     },
-                    cancelText: "Okay continue",
-                    onCancel() {
-                        clicked = true;
-                    },
+                    second: { text: "Stay here", onClick() { clicked = true; } },
+                    onDismiss() { clicked = true; },
                 });
+                return;
             }
         },
     }

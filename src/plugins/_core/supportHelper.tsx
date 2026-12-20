@@ -22,6 +22,7 @@ import { getUserSettingLazy } from "@api/UserSettings";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { ConfirmModal } from "@components/ConfirmModal";
+import { openR9Dialog } from "@components/R9Dialog";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { Link } from "@components/Link";
@@ -461,27 +462,18 @@ export default definePlugin({
                 await checkForUpdatesOnce().catch(() => { });
 
                 if (isOutdated) {
-                    openModal(props => (
-                        <ConfirmModal
-                            {...props}
-                            variant="primary"
-                            title="Hold on!"
-                            confirmText="Update & Restart Now"
-                            cancelText="View Updates"
-                            onConfirm={forceUpdate}
-                            onCancel={() => openSettingsTabModal(UpdaterTab!)}
-                        >
-                            <div>
-                                <Paragraph>You are using an outdated version of R9inycord 2! Chances are, your issue is already fixed.</Paragraph>
-                                <Paragraph className={Margins.top8}>
-                                    Please first update before asking for support!
-                                </Paragraph>
-                                <Paragraph className={Margins.top8}>
-                                    If you know what you're doing or cannot update, you can dismiss this prompt.
-                                </Paragraph>
-                            </div>
-                        </ConfirmModal>
-                    ));
+                    openR9Dialog({
+                        kicker: "Before you ask for help",
+                        title: "There's a newer R9inycord 2",
+                        body: (
+                            <>
+                                <p>Your problem might already be fixed in the latest version.</p>
+                                <p>Update first, then ask in support if it still happens.</p>
+                            </>
+                        ),
+                        main: { text: "Update and restart", onClick: forceUpdate },
+                        second: { text: "See what's new", onClick: () => openSettingsTabModal(UpdaterTab!) },
+                    });
                     return;
                 }
             }

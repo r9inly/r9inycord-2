@@ -264,3 +264,82 @@
 .vc-plugins-ui-elements {
     margin-top: 16px;
 }
+
+.r9-restart-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: #f2f3f5;
+    background:
+        radial-gradient(120% 140% at 0% 0%, rgb(139 111 208 / 22%), transparent 60%),
+        var(--background-base-lower-alt, #1e1f22);
+    border: 1px solid rgb(139 111 208 / 45%);
+    box-shadow: 0 0 24px -10px rgb(139 111 208 / 70%);
+    animation: r9-restart-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.r9-restart-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    color: #fff;
+    background: #8b6fd0;
+}
+
+.r9-restart-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.r9-restart-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--header-primary, #fff);
+}
+
+.r9-restart-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-muted, #b5bac1);
+}
+
+.r9-restart-btn {
+    all: unset;
+    flex: none;
+    cursor: pointer;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #8b6fd0;
+    transition: background-color 0.12s ease;
+}
+
+.r9-restart-btn:hover {
+    background: #9a80db;
+}
+
+.r9-restart-btn:focus-visible {
+    outline: 2px solid #b9a6ee;
+    outline-offset: 2px;
+}
+
+@keyframes r9-restart-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .r9-restart-card {
+        animation: none;
+    }
+}

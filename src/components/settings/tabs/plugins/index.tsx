@@ -63,26 +63,29 @@ function showErrorToast(message: string) {
 }
 
 function ReloadRequiredCard({ required, enabledPlugins, openWarningModal, resetCheckAndDo }) {
+    if (required) {
+        return (
+            <div className="r9-restart-card" role="status">
+                <div className="r9-restart-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z" />
+                    </svg>
+                </div>
+                <div className="r9-restart-text">
+                    <div className="r9-restart-title">Restart to finish</div>
+                    <div className="r9-restart-sub">Some of the plugins you changed only switch on or off after a restart.</div>
+                </div>
+                <button className="r9-restart-btn" onClick={() => location.reload()}>Restart now</button>
+            </div>
+        );
+    }
+
     return (
-        <Card className={classes(cl("info-card"), required && "vc-warning-card")}>
-            {required ? (
-                <>
-                    <Heading tag="h4">Restart to finish</Heading>
-                    <Paragraph className={cl("dep-text")}>
-                        Some plugins you turned on or off only change after Discord restarts.
-                    </Paragraph>
-                    <Button variant="primary" className={cl("restart-button")} onClick={() => location.reload()}>
-                        Restart Discord
-                    </Button>
-                </>
-            ) : (
-                <>
-                    <Heading tag="h4">Your Plugins</Heading>
-                    <Paragraph>Use the switch to turn a plugin on or off. Click the info icon to see what a plugin does.</Paragraph>
-                    <Paragraph>Plugins with a cog wheel have their own settings you can change.</Paragraph>
-                </>
-            )}
-            {enabledPlugins.length > 0 && !required && (
+        <Card className={cl("info-card")}>
+            <Heading tag="h4">Your Plugins</Heading>
+            <Paragraph>Use the switch to turn a plugin on or off. Click the info icon to see what a plugin does.</Paragraph>
+            <Paragraph>Plugins with a cog wheel have their own settings you can change.</Paragraph>
+            {enabledPlugins.length > 0 && (
                 <Button
                     variant="dangerPrimary"
                     size="small"
