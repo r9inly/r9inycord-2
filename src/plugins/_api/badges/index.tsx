@@ -348,8 +348,6 @@ export default definePlugin({
     },
 
     getEquicordDonorBadges(userId: string) {
-        if (getR9BadgeKeys(userId).includes("supporter"))
-            return [{ id: "r9inycord_supporter", iconSrc: badgeIcon("supporter"), description: BADGE_TYPES.supporter.name }];
         return EquicordDonorBadges[userId]?.map((badge, idx) => ({
             id: `equicord_donor_badge_${idx}`,
             iconSrc: badge.badge,

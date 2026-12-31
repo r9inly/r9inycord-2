@@ -9,6 +9,7 @@ import "./styles.css";
 import badges from "@plugins/_api/badges";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { isEquicordPluginDev, isPluginDev } from "@utils/misc";
+import { BADGE_TYPES, badgeIcon, getR9BadgeKeys } from "@utils/r9Remote";
 import definePlugin from "@utils/types";
 import { findComponentByCodeLazy, findCssClassesLazy } from "@webpack";
 
@@ -40,9 +41,18 @@ function CheckBadge({ badge, author }: { badge: string; author: User; }): JSX.El
         case "EquicordDonor":
             return (
                 <span style={{ order: settings.store.EquicordDonorPosition }}>
+                    {getR9BadgeKeys(author.id).map(key => (
+                        <RoleIconComponent
+                            key={`r9-${key}`}
+                            className={roleIcon}
+                            name={BADGE_TYPES[key].name}
+                            size={20}
+                            src={badgeIcon(key)}
+                        />
+                    ))}
                     {badges.getEquicordDonorBadges(author.id)?.map(badge => (
                         <RoleIconComponent
-                            key={author.id}
+                            key={badge.id}
                             className={roleIcon}
                             name={badge.description}
                             size={20}

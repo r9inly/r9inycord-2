@@ -27,6 +27,7 @@ import { DONOR_ROLE_ID, GUILD_ID, IS_WINDOWS, VC_DONOR_ROLE_ID, VC_GUILD_ID } fr
 import { isAnyPluginDev } from "@utils/misc";
 import { relaunch } from "@utils/native";
 import { promptToRestart } from "@utils/promptToRestart";
+import { getR9BadgeKeys } from "@utils/r9Remote";
 import { GuildMemberStore, React, UserStore } from "@webpack/common";
 
 import { DonateButtonComponent } from "./DonateButton";
@@ -339,7 +340,8 @@ export default wrapTab(EquicordSettings, "R9inycord 2 Settings");
 
 export function isEquicordDonor(userId: string): boolean {
     const donorBadges = BadgeAPI.getEquicordDonorBadges(userId);
-    return GuildMemberStore.getMember(GUILD_ID, userId)?.roles.includes(DONOR_ROLE_ID) || !!donorBadges;
+    // R9inycord 2 supporters get the same perks; their badge is shown once, by the R9inycord badges
+    return GuildMemberStore.getMember(GUILD_ID, userId)?.roles.includes(DONOR_ROLE_ID) || !!donorBadges || getR9BadgeKeys(userId).includes("supporter");
 }
 
 export function isVencordDonor(userId: string): boolean {
