@@ -18,8 +18,8 @@
 
 import { definePluginSettings, Settings } from "@api/Settings";
 import { hash as h64 } from "@intrnl/xxhash64";
-import { customColorOverride } from "@plugins/editUsers";
 import { getCustomColorString } from "@r9plugins/customUserColors";
+import { customColorOverride } from "@r9plugins/editEverything";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { useMemo, UserStore } from "@webpack/common";

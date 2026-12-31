@@ -5,12 +5,12 @@
  */
 
 import { SettingsStore } from "@api/Settings";
+import { initialQuestDataFetched } from "@r9plugins/questify/state";
+import { processQuests, stopAutomaticAutoCompletes, stopQuestProcessing } from "@r9plugins/questify/utils/completion";
+import { QL } from "@r9plugins/questify/utils/logging";
 import type { Quest } from "@vencord/discord-types";
 import { QuestStore } from "@webpack/common";
 
-import { initialQuestDataFetched } from "../state";
-import { processQuests, stopAutomaticAutoCompletes, stopQuestProcessing } from "../utils/completion";
-import { QL } from "../utils/logging";
 import { getQuestifySettings } from "./access";
 import { startAutoFetchingQuests } from "./fetching";
 

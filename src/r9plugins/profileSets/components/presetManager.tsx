@@ -6,13 +6,13 @@
 
 import { Button } from "@components/Button";
 import { Heading } from "@components/Heading";
+import { cl, settings } from "@r9plugins/profileSets/index";
+import { exportPresets, ImportDecision, importPresets, savePreset } from "@r9plugins/profileSets/utils/actions";
+import { loadPresetAsPending } from "@r9plugins/profileSets/utils/profile";
+import { loadPresets, presets, PresetSection, type ProfilePresetEx, setCurrentPresetIndex } from "@r9plugins/profileSets/utils/storage";
 import { classes } from "@utils/misc";
 import { openModal, React, SelectedGuildStore, TextInput, useStateFromStores } from "@webpack/common";
 
-import { cl, settings } from "../index";
-import { exportPresets, ImportDecision, importPresets, savePreset } from "../utils/actions";
-import { loadPresetAsPending } from "../utils/profile";
-import { loadPresets, presets, PresetSection, type ProfilePresetEx, setCurrentPresetIndex } from "../utils/storage";
 import { ImportProfilesModal } from "./confirmModal";
 import { PresetList } from "./presetList";
 

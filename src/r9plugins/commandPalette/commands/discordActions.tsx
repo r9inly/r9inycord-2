@@ -5,12 +5,11 @@
  */
 
 import { getUserSettingLazy } from "@api/UserSettings";
+import type { PaletteCommand } from "@r9plugins/commandPalette/api/types";
+import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "@r9plugins/commandPalette/ui/icons";
 import type { Theme } from "@vencord/discord-types";
 import { findByCodeLazy } from "@webpack";
 import { showToast, ThemeStore, VoiceActions } from "@webpack/common";
-
-import type { PaletteCommand } from "../api/types";
-import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "../ui/icons";
 
 const SECTION = "Discord";
 

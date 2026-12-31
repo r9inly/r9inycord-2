@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { getQuestifySettings, useQuestifySettings } from "@r9plugins/questify/settings/access";
+import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode } from "@r9plugins/questify/settings/def";
+import { startAutoFetchingQuests } from "@r9plugins/questify/settings/fetching";
+import { canShowBadge, canShowButton, canShowPill } from "@r9plugins/questify/utils/ui";
 import type { JSX } from "react";
 
 import { enabledOnStartup } from "..";
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode } from "../settings/def";
-import { startAutoFetchingQuests } from "../settings/fetching";
-import { canShowBadge, canShowButton, canShowPill } from "../utils/ui";
 import { DummyQuestButton } from "./questButton";
 import { type ManaSelectOption, SettingsCard, SettingsColorPicker, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSubheader } from "./shared";
 

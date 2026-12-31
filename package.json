@@ -1,6 +1,6 @@
 {
     "name": "r9inycord-2",
-    "version": "1.15.22.6",
+    "version": "1.15.23.4",
     "private": "true",
     "description": "A Discord client mod with its own theme and plugins",
     "homepage": "https://github.com/r9inly/r9inycord-2#readme",
@@ -66,7 +66,6 @@
         "@types/node": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
-        "@types/yazl": "catalog:",
         "@vencord/discord-types": "link:packages/discord-types",
         "diff": "catalog:",
         "esbuild": "catalog:",
@@ -93,5 +92,5 @@
     "engines": {
         "node": ">=22"
     },
-    "packageManager": "pnpm@12.28.0"
+    "packageManager": "pnpm@12.31.0"
 }

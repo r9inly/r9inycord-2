@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { autoCompleteQuestTaskTypes, getQuestCombinationKey, parseQuestCombinationKey } from "@r9plugins/questify/settings/def";
+import { isInjectedDesktopVideoTask } from "@r9plugins/questify/state";
 import type { Quest } from "@vencord/discord-types";
 import { QuestRewardType, QuestTaskJoinOperator, QuestTaskType } from "@vencord/discord-types/enums";
 import { QuestStore } from "@webpack/common";
 
-import { autoCompleteQuestTaskTypes, getQuestCombinationKey, parseQuestCombinationKey } from "../settings/def";
-import { isInjectedDesktopVideoTask } from "../state";
 import { getQuestAutoCompleteEntry } from "./completion";
 
 const autoCompleteQuestTaskTypeSet = new Set<QuestTaskType>(autoCompleteQuestTaskTypes);

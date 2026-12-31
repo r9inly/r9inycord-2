@@ -5,10 +5,9 @@
  */
 
 import { Button } from "@components/Button";
+import { clearMessagesIDB } from "@r9plugins/messageLoggerEnhanced/db";
+import { Flogger } from "@r9plugins/messageLoggerEnhanced/index";
 import { Alerts, showToast,useState } from "@webpack/common";
-
-import { clearMessagesIDB } from "../db";
-import { Flogger } from "../index";
 
 interface ClearLogsButtonProps {
     label?: string;

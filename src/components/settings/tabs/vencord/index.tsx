@@ -7,7 +7,7 @@
 import "./VencordTab.css";
 
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
-import { useSettings } from "@api/Settings";
+import { type Settings, useSettings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
@@ -48,18 +48,15 @@ type KeysOfType<Object, Type> = {
     [K in keyof Object]: Object[K] extends Type ? K : never;
 }[keyof Object];
 
-function Switches() {
-    const settings = useSettings(["useQuickCss", "disableBackgroundOptimization", "enableReactDevtools", "mainWindowFrameless", "frameless", "nativeTitleBar", "noRoundCorners", "transparent", "winCtrlQ", "disableMinSize"]);
-    const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
-
-    const Switches = [
+export function getSwitches() {
+    return [
         {
             key: "useQuickCss",
             title: "Use My Custom CSS",
             description: "Turns on the CSS you wrote in Quick CSS, so your own style changes show up in Discord."
         },
         {
-            value: disableAnalytics,
+            value: NoTrack.settings.store.disableAnalytics,
             updateSetting(newValue) {
                 NoTrack.settings.store.disableAnalytics = newValue;
             },
@@ -68,6 +65,12 @@ function Switches() {
             title: "Stop Discord Tracking",
             description: NoTrack.settings.def.disableAnalytics.description,
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
+        },
+        IS_DISCORD_DESKTOP && {
+            key: "blockPhoenix",
+            title: "Block Discord Phoenix",
+            description: "Stop Discord from switching to Phoenix, which isn't supported by R9inycord 2",
+            restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "disableBackgroundOptimization",
@@ -122,6 +125,12 @@ function Switches() {
             description: "Adds Ctrl+Q as a shortcut to fully close Discord, like Alt+F4.",
             restartRequired: true,
         },
+        IS_DISCORD_DESKTOP && IS_WINDOWS && {
+            key: "minimizeOnClose",
+            title: "Minimize When Closing to Tray",
+            description: "Minimizes Discord instead of hiding it when you close it to the tray, which can lower background CPU usage. Discord will still show up in Alt+Tab.",
+            restartRequired: true
+        },
         !IS_WEB && {
             key: "enableReactDevtools",
             title: "Developer Tools for Plugin Makers",
@@ -129,7 +138,7 @@ function Switches() {
             restartRequired: true
         },
     ] satisfies Array<false | {
-        key: KeysOfType<typeof settings, boolean>;
+        key: KeysOfType<Settings, boolean>;
         reactKey?: string;
         title: string;
         description?: string;
@@ -138,8 +147,26 @@ function Switches() {
         updateSetting?(newValue: boolean): void;
         value?: boolean;
     }>;
+}
 
-    return Switches.map(setting => {
+function Switches() {
+    const settings = useSettings([
+        "useQuickCss",
+        "blockPhoenix",
+        "disableBackgroundOptimization",
+        "enableReactDevtools",
+        "mainWindowFrameless",
+        "frameless",
+        "nativeTitleBar",
+        "noRoundCorners",
+        "transparent",
+        "winCtrlQ",
+        "minimizeOnClose",
+        "disableMinSize"
+    ]);
+    NoTrack.settings.use(["disableAnalytics"]);
+
+    return getSwitches().map(setting => {
         if (!setting) {
             return null;
         }

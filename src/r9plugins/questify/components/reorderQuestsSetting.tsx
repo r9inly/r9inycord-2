@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { getQuestifySettings, useQuestifySettings } from "@r9plugins/questify/settings/access";
+import { defaultQuestOrder, type QuestOrderStatus, type QuestSubsort } from "@r9plugins/questify/settings/def";
+import { validateIgnoredQuests } from "@r9plugins/questify/settings/ignoredQuests";
+import { rerenderQuests } from "@r9plugins/questify/settings/rerender";
 import type { JSX } from "react";
 
-import { getQuestifySettings, useQuestifySettings } from "../settings/access";
-import { defaultQuestOrder, type QuestOrderStatus, type QuestSubsort } from "../settings/def";
-import { validateIgnoredQuests } from "../settings/ignoredQuests";
-import { rerenderQuests } from "../settings/rerender";
 import { type ManaSelectOption, SettingsCard, SettingsDescription, SettingsHeader, SettingsRow, SettingsRowItem, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
 
 const questStatusOptions = [

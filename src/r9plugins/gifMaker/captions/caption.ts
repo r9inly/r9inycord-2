@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { getCanvasFont } from "../fonts";
-import type { CaptionDefinition } from "../types";
+import { getCanvasFont } from "@r9plugins/gifMaker/fonts";
+import type { CaptionDefinition } from "@r9plugins/gifMaker/types";
 
 type MeasureResult = { lines: string[]; lineHeight: number; };
 

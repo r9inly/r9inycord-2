@@ -43,7 +43,8 @@ import { PluginMeta } from "~plugins";
 
 import { OptionComponentMap } from "./components";
 import { openContributorModal } from "./ContributorModal";
-import { FavoriteButton, GithubButton } from "./PluginModalButtons";
+import { newSettings } from "./newSettings";
+import { FavoriteButton, GithubButton, WebsiteButton } from "./PluginModalButtons";
 
 const cl = classNameFactory("vc-plugin-modal-");
 
@@ -138,6 +139,7 @@ export default function PluginModal({ plugin, onRestartNeeded, onClose, transiti
                     <Component
                         id={key}
                         setting={setting}
+                        isNew={newSettings.has(`${plugin.name}.${key}`)}
                         onChange={debounce(onChange)}
                         pluginSettings={pluginSettings}
                         definedSettings={settings}

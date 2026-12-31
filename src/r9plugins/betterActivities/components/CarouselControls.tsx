@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { CarouselControlsProps } from "@r9plugins/betterActivities/types";
+import { cl } from "@r9plugins/betterActivities/utils";
 import { React, Tooltip } from "@webpack/common";
 
-import { CarouselControlsProps } from "../types";
-import { cl } from "../utils";
 import { Caret } from "./Caret";
 
 export function CarouselControls({ activities, currentActivity, onActivityChange }: CarouselControlsProps) {

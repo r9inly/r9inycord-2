@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { PaletteCommand } from "../api/types";
-import { BoltIcon, GearIcon, PaintIcon, RestartIcon } from "../ui/icons";
+import type { PaletteCommand } from "@r9plugins/commandPalette/api/types";
+import { BoltIcon, GearIcon, PaintIcon, RestartIcon } from "@r9plugins/commandPalette/ui/icons";
+
 import { openSettingsPage } from "./openSettings";
 
 const SECTION = "R9inycord 2";

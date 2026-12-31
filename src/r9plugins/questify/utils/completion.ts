@@ -5,19 +5,19 @@
  */
 
 import { PlainSettings } from "@api/Settings";
+import { createQuestEnrollmentGuard } from "@r9plugins/questify/index";
+import { getCurrentUserId, getQuestifySettings } from "@r9plugins/questify/settings/access";
+import { autoCompleteQuestTaskTypes, defaultAutoCompleteQuestsSimultaneously, isAutoCompleteCompatible, isEnrollmentCompatible } from "@r9plugins/questify/settings/def";
+import { resetQuestsToResume } from "@r9plugins/questify/settings/fetching";
+import { getIgnoredQuestIDs, validateQuestBadgeCount } from "@r9plugins/questify/settings/ignoredQuests";
+import { rerenderQuests } from "@r9plugins/questify/settings/rerender";
+import { isInjectedDesktopVideoTask } from "@r9plugins/questify/state";
 import type { PluginNative } from "@utils/types";
 import type { Quest, User } from "@vencord/discord-types";
 import { QuestTargetedContent, QuestTaskJoinOperator, QuestTaskType } from "@vencord/discord-types/enums";
 import { findByCodeLazy, findByPropsLazy, findLazy } from "@webpack";
 import { FluxDispatcher, QuestStore, RestAPI, showToast, SnowflakeUtils, UserStore } from "@webpack/common";
 
-import { createQuestEnrollmentGuard } from "../index";
-import { getCurrentUserId, getQuestifySettings } from "../settings/access";
-import { autoCompleteQuestTaskTypes, defaultAutoCompleteQuestsSimultaneously, isAutoCompleteCompatible, isEnrollmentCompatible } from "../settings/def";
-import { resetQuestsToResume } from "../settings/fetching";
-import { getIgnoredQuestIDs, validateQuestBadgeCount } from "../settings/ignoredQuests";
-import { rerenderQuests } from "../settings/rerender";
-import { isInjectedDesktopVideoTask } from "../state";
 import { hasEnabledAutoCompleteCombinations, normalizeQuestName, questTaskMatchesAutoCompleteCombinations } from "./filtering";
 import { QL } from "./logging";
 import { getQuestStatus, getQuestStoredProgress, isQuestHidden, isVideoQuestTask, QuestStatus, QuestTask, refreshQuest } from "./questState";
