@@ -19,11 +19,10 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings, migratePluginToSettings, Settings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
+import showMeYourName from "@plugins/showMeYourName";
 import { getCustomColorString } from "@r9plugins/customUserColors";
 import { getNameColor } from "@r9plugins/editEverything/data";
 import { useUserAvatarURL } from "@r9plugins/editEverything/images";
-import showMeYourName from "@plugins/showMeYourName";
-import { getCustomColorString } from "@r9plugins/customUserColors";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { openUserProfile } from "@utils/discord";
